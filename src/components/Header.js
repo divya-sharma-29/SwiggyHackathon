@@ -9,15 +9,15 @@ import {
   ShoppingBag,
   Soup,
   UserRound,
-  UtensilsCrossed,
   X,
 } from "lucide-react";
 import UserContext from "../context/UserContext";
 import { useSelector } from "react-redux";
+import swiggyLogo from "../images/logo.svg";
 
 const navigation = [
   { to: "/search", label: "Search", icon: Search },
-  { to: "/home-tiffin", label: "Home Tiffin", icon: Soup },
+  { to: "/home-tiffin", label: "Home Corner", icon: Soup },
   { to: "/offers", label: "Offers", icon: BadgePercent },
   { to: "/help", label: "Help", icon: LifeBuoy },
   { to: "/sign-in", label: "Sign In", icon: UserRound },
@@ -54,7 +54,7 @@ function Header() {
       <div className="header-inner">
         <Link className="brand-link" to="/" aria-label="Swiggy home">
           <span className="brand-mark">
-            <UtensilsCrossed size={21} aria-hidden="true" />
+            <img className="brand-logo" src={swiggyLogo} alt="" />
           </span>
           <span>Swiggy</span>
         </Link>
@@ -89,7 +89,7 @@ function Header() {
                 onClick={() => setMenuOpen(false)}
               >
                 <span className="brand-mark">
-                  <UtensilsCrossed size={21} aria-hidden="true" />
+                  <img className="brand-logo" src={swiggyLogo} alt="" />
                 </span>
                 <span>Swiggy</span>
               </Link>

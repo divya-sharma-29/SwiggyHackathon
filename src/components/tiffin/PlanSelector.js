@@ -23,7 +23,11 @@ const PLAN_TYPES = [
 const currency = (amount) =>
   `₹${Math.round(amount).toLocaleString("en-IN")}`;
 
-export default function PlanSelector({ provider }) {
+export default function PlanSelector({
+  provider,
+  canOrder = true,
+  deliveryMessage,
+}) {
   const dispatch = useDispatch();
   const [planType, setPlanType] = useState("daily");
   const [selectedDay, setSelectedDay] = useState("Monday");
@@ -87,7 +91,7 @@ export default function PlanSelector({ provider }) {
     provider.weeklyMenu.find((item) => item.day === day)?.meals[mealId];
 
   const handleAddToCart = () => {
-    if (!hasSelection) return;
+    if (!hasSelection || !canOrder) return;
 
     const mealLabels = selectedMeals
       .map((id) => TIFFIN_MEALS.find((meal) => meal.id === id)?.label)
@@ -240,11 +244,17 @@ export default function PlanSelector({ provider }) {
       <button
         className="primary-button"
         type="button"
-        disabled={!hasSelection}
+        disabled={!hasSelection || !canOrder}
         onClick={handleAddToCart}
       >
         {planType === "daily" ? "Order now" : "Subscribe now"}
       </button>
+      {!canOrder && (
+        <p className="tiffin-order-unavailable" role="status">
+          {deliveryMessage ||
+            "Choose a delivery location that this provider serves before ordering."}
+        </p>
+      )}
       {addedToCart && (
         <p className="tiffin-cart-confirmation" role="status">
           Added to your cart. <Link to="/cart">View cart</Link>

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { UtensilsCrossed } from "lucide-react";
+import swiggyLogo from "../images/logo.svg";
 
 function Footer() {
   return (
@@ -8,7 +8,7 @@ function Footer() {
         <div className="footer-about">
           <Link className="brand-link footer-brand" to="/">
             <span className="brand-mark">
-              <UtensilsCrossed size={20} aria-hidden="true" />
+              <img className="brand-logo" src={swiggyLogo} alt="" />
             </span>
             <span>Swiggy</span>
           </Link>

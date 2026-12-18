@@ -1,13 +1,19 @@
 import { Clock3, MapPin, Star } from "lucide-react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import FoodImage from "../components/FoodImage";
 import PlanSelector from "../components/tiffin/PlanSelector";
 import WeeklyMenu from "../components/tiffin/WeeklyMenu";
 import { tiffinProviders } from "../data/homeTiffinData";
+import {
+  getProviderLocationDetails,
+  providerDeliveryStatusLabels,
+} from "../utils/homeTiffinLocation";
 
 export default function HomeTiffinProvider() {
   const { providerId } = useParams();
+  const routeLocation = useLocation();
   const provider = tiffinProviders.find(({ id }) => id === providerId);
+  const deliveryLocation = routeLocation.state?.deliveryLocation || null;
 
   if (!provider) {
     return (
@@ -15,19 +21,30 @@ export default function HomeTiffinProvider() {
         <div className="empty-results">
           <p>That home kitchen is not available in this local demo.</p>
           <Link className="primary-button" to="/home-tiffin">
-            Browse Home Tiffin providers
+            Browse Home Corner kitchens
           </Link>
         </div>
       </main>
     );
   }
 
+  const deliveryDetails = getProviderLocationDetails(
+    provider,
+    deliveryLocation,
+  );
+  const canOrder = deliveryDetails.deliveryStatus === "available";
+  const deliveryMessage =
+    deliveryDetails.deliveryStatus === "location-required"
+      ? "Choose a delivery location from Home Corner before ordering."
+      : deliveryDetails.deliveryStatus === "outside-range"
+        ? `This kitchen does not deliver to ${deliveryLocation?.label || "this location"}. Choose a provider within range.`
+        : "This kitchen is currently closed. Please try again during its delivery hours.";
   return (
     <main className="page-shell content-page tiffin-detail-page">
       <nav className="breadcrumbs" aria-label="Breadcrumb">
         <Link to="/">Home</Link>
         <span aria-hidden="true">/</span>
-        <Link to="/home-tiffin">Home Tiffin</Link>
+        <Link to="/home-tiffin">Home Corner</Link>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{provider.name}</span>
       </nav>
@@ -55,6 +72,17 @@ export default function HomeTiffinProvider() {
               <Clock3 size={16} aria-hidden="true" />
               {provider.deliveryAvailability}
             </span>
+            <span
+              className={`tiffin-delivery-badge tiffin-delivery-badge-${deliveryDetails.deliveryStatus}`}
+            >
+              {providerDeliveryStatusLabels[deliveryDetails.deliveryStatus]}
+            </span>
+            {deliveryDetails.distanceKm !== null && (
+              <span>
+                {deliveryDetails.distanceKm.toFixed(1)} km · ~
+                {provider.estimatedDeliveryMinutes} min
+              </span>
+            )}
           </div>
           <p className="tiffin-hygiene-note">{provider.hygieneInfo}</p>
           <p className="tiffin-service-areas">
@@ -78,7 +106,11 @@ export default function HomeTiffinProvider() {
         menuNotice={provider.menuNotice}
       />
 
-      <PlanSelector provider={provider} />
+      <PlanSelector
+        provider={provider}
+        canOrder={canOrder}
+        deliveryMessage={deliveryMessage}
+      />
 
       <section className="tiffin-reviews" aria-labelledby="tiffin-reviews-heading">
         <div className="tiffin-section-heading">

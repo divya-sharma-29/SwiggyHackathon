@@ -81,14 +81,50 @@ export const homeTiffinCategories = [
   {
     id: "jain",
     name: "Jain Meals",
-    image: "photo-1547592180-85f173990554",
+    image: "photo-1574484284002-952d92456975",
     description: "Vegetarian meals prepared without root vegetables.",
   },
   {
     id: "simple-veg",
     name: "Simple Homemade Vegetarian Meals",
-    image: "photo-1546069901-ba9599a7e63c",
+    image: "photo-1540189549336-e6e99c3679fe",
     description: "Simple everyday vegetarian food, made at home.",
+  },
+  {
+    id: "coastal-karnataka",
+    name: "Coastal Karnataka Meals",
+    image: "photo-1519708227418-c8fd9a32b7a2",
+    description: "Udupi and coastal Karnataka meals with fresh local flavours.",
+  },
+  {
+    id: "tamil-homestyle",
+    name: "Tamil Nadu Home Meals",
+    image: "photo-1569718212165-3a8278d5f624",
+    description: "Tamil home cooking, from tiffin breakfasts to rice meals.",
+  },
+  {
+    id: "goan",
+    name: "Goan Homestyle Meals",
+    image: "photo-1596797038530-2c107229654b",
+    description: "Goan home-style curries, rice and coastal favourites.",
+  },
+  {
+    id: "kashmiri",
+    name: "Kashmiri Meals",
+    image: "photo-1585937421612-70a008356fbe",
+    description: "Kashmiri comfort food with fragrant rice and regional sides.",
+  },
+  {
+    id: "odia",
+    name: "Odia Home Meals",
+    image: "photo-1547592166-23ac45744acd",
+    description: "Odia favourites with rice, dalma and seasonal vegetables.",
+  },
+  {
+    id: "sindhi",
+    name: "Sindhi Meals",
+    image: "photo-1601050690597-df0568f70950",
+    description: "Sindhi home cooking, including sai bhaji and dal pakwan.",
   },
 ].map((category) => ({
   ...category,
@@ -444,6 +480,180 @@ const weeklyDishCycles = {
       "Special Sunday veg meal",
     ],
   },
+  "coastal-karnataka": {
+    breakfast: [
+      "Neer dosa with coconut chutney",
+      "Udupi upma with sambar",
+      "Mangalore buns with chutney",
+      "Idli with kori gassi-style veg curry",
+      "Pundi with coconut chutney",
+      "Set dosa with vegetable saagu",
+      "Rava idli with sambar",
+    ],
+    lunch: [
+      "Rice, sambar, kosambari and palya",
+      "Udupi rasam rice with vegetable curry",
+      "Coconut rice with beans palya",
+      "Mangalore veg pulao with raita",
+      "Rice, majjige huli and seasonal poriyal",
+      "Akki roti with vegetable saagu",
+      "Coastal Karnataka veg meal",
+    ],
+    dinner: [
+      "Neer dosa with vegetable stew",
+      "Rice with Udupi sambar and palya",
+      "Akki roti with brinjal curry",
+      "Curd rice with seasonal vegetable fry",
+      "Pundi with veg saagu",
+      "Dosa with coconut chutney and sambar",
+      "Special Udupi home meal",
+    ],
+  },
+  "tamil-homestyle": {
+    breakfast: [
+      "Ven pongal with coconut chutney",
+      "Idli with sambar and podi",
+      "Kuzhi paniyaram with chutney",
+      "Rava upma with vegetables",
+      "Adai with avial",
+      "Masala dosa with sambar",
+      "Kanchipuram idli with chutney",
+    ],
+    lunch: [
+      "Rice, sambar, rasam and poriyal",
+      "Lemon rice with appalam and curd",
+      "Sambar sadam with cabbage poriyal",
+      "Curd rice with potato roast",
+      "Vatha kuzhambu with rice and kootu",
+      "Tomato rice with cucumber pachadi",
+      "Tamil home-style meals",
+    ],
+    dinner: [
+      "Chapati with vegetable kurma",
+      "Idli with milagai podi and sambar",
+      "Dosa with tomato chutney",
+      "Vegetable kothu parotta",
+      "Rasam rice with beans poriyal",
+      "Appam with vegetable stew",
+      "Special Sunday saapadu",
+    ],
+  },
+  goan: {
+    breakfast: [
+      "Goan poha with coconut",
+      "Vegetable sannas with stew",
+      "Mushroom xacuti with pav",
+      "Patal bhaji with poi",
+      "Mangalore-style buns with chutney",
+      "Vegetable cutlet with bread",
+      "Goan bhaji pav",
+    ],
+    lunch: [
+      "Rice with Goan vegetable curry and salad",
+      "Vegetable xacuti with steamed rice",
+      "Goan dal, rice and seasonal bhaji",
+      "Coconut curry with rice and cabbage foogath",
+      "Vegetable pulao with raita",
+      "Poi with chana ros and salad",
+      "Goan home-style veg thali",
+    ],
+    dinner: [
+      "Poi with vegetable caldin",
+      "Rice with Goan dal and foogath",
+      "Vegetable vindaloo with rice",
+      "Chapati with mushroom xacuti",
+      "Goan coconut curry with rice",
+      "Patal bhaji with poi",
+      "Special Sunday Goan meal",
+    ],
+  },
+  kashmiri: {
+    breakfast: [
+      "Girda bread with kahwa",
+      "Kashmiri kulcha with curd",
+      "Sheermal with vegetable curry",
+      "Haak paratha with chutney",
+      "Kashmiri poha with walnuts",
+      "Girda with paneer bhurji",
+      "Kahwa with saffron rice pancakes",
+    ],
+    lunch: [
+      "Kashmiri rice with dum aloo and haak",
+      "Rajma chawal with Kashmiri spices",
+      "Nadru yakhni with steamed rice",
+      "Paneer curry with rice and salad",
+      "Kashmiri pulao with raita",
+      "Haak saag with rice and roti",
+      "Kashmiri vegetarian thali",
+    ],
+    dinner: [
+      "Kashmiri roti with paneer curry",
+      "Rice with nadru and seasonal greens",
+      "Dum aloo with phulka",
+      "Rajma with steamed rice",
+      "Haak saag with makki roti",
+      "Kashmiri pulao with vegetable curry",
+      "Special Sunday Kashmiri meal",
+    ],
+  },
+  odia: {
+    breakfast: [
+      "Chakuli pitha with dalma",
+      "Bara ghuguni with chutney",
+      "Manda pitha with seasonal fruit",
+      "Suji upma with coconut",
+      "Chuda santula with curd",
+      "Dahi bara with aloo dum",
+      "Pakhala with fried vegetables",
+    ],
+    lunch: [
+      "Rice, dalma and seasonal bhaja",
+      "Pakhala with aloo bharta and greens",
+      "Odia dal, rice and santula",
+      "Besara vegetable curry with steamed rice",
+      "Khichdi with tomato khatta",
+      "Rice, saag and pumpkin curry",
+      "Odia home-style veg thali",
+    ],
+    dinner: [
+      "Roti with dalma and vegetable bhaja",
+      "Rice with santula and dal",
+      "Chuda kadhi with seasonal vegetables",
+      "Besara curry with rice",
+      "Vegetable khichdi with papad",
+      "Dalma with steamed rice",
+      "Special Sunday Odia meal",
+    ],
+  },
+  sindhi: {
+    breakfast: [
+      "Dal pakwan with chutney",
+      "Sindhi koki with curd",
+      "Seviyan with fruit",
+      "Lola with tea",
+      "Besan tikki with chutney",
+      "Sindhi chana toast",
+      "Doda with yogurt",
+    ],
+    lunch: [
+      "Sai bhaji with bhuga chawal",
+      "Sindhi kadhi with rice and aloo tuk",
+      "Taryal patata with phulka",
+      "Dal pakwan with kachumber",
+      "Bhindi basar with rice",
+      "Lobia curry with jeera rice",
+      "Sindhi vegetarian thali",
+    ],
+    dinner: [
+      "Sindhi kadhi with steamed rice",
+      "Koki with curd and seasonal sabzi",
+      "Sai bhaji with phulka",
+      "Taryal patata with dal and roti",
+      "Besan curry with rice",
+      "Lobia masala with chapati",
+      "Special Sunday Sindhi meal",
+    ],
+  },
 };
 
 const providerSeeds = [
@@ -525,7 +735,7 @@ const providerSeeds = [
     vegetarian: true,
     jainFriendly: true,
     menuOffset: 3,
-    image: "photo-1546069901-ba9599a7e63c",
+    image: "photo-1473093295043-cdd812d0e601",
     introduction:
       "A small family kitchen focused on simple South Indian vegetarian tiffins.",
     review: "The weekday menu has a nice mix of light and filling meals.",
@@ -563,7 +773,7 @@ const providerSeeds = [
     vegetarian: true,
     jainFriendly: false,
     menuOffset: 2,
-    image: "photo-1600891964599-f61ba0e24092",
+    image: "photo-1546833999-b9f581a1996d",
     introduction:
       "A homestyle menu of varan bhaat, usal, bhakri and seasonal vegetables.",
     review: "Good value and a different regional dish most days.",
@@ -601,7 +811,7 @@ const providerSeeds = [
     vegetarian: true,
     jainFriendly: true,
     menuOffset: 3,
-    image: "photo-1512621776951-a57141f2eefd",
+    image: "photo-1596797038530-2c107229654b",
     introduction:
       "Home-packed Gujarati meals with Jain-friendly choices available on request.",
     review: "Reliable portions and clear notes about each day's thali.",
@@ -639,7 +849,7 @@ const providerSeeds = [
     vegetarian: true,
     jainFriendly: false,
     menuOffset: 2,
-    image: "photo-1603894584373-5ac82b2ae398",
+    image: "photo-1565557623262-b51c2513a641",
     introduction:
       "Daily vegetarian Rajasthani meals with home-ground spice blends.",
     review: "The food is comforting and the menu is easy to plan around.",
@@ -683,7 +893,7 @@ const providerSeeds = [
       "Fish paturi with rice",
     ],
     menuOffset: 3,
-    image: "photo-1546069901-ba9599a7e63c",
+    image: "photo-1563245372-f21724e3856d",
     introduction:
       "Simple Bengali vegetarian meals, packed fresh for lunch and dinner.",
     review: "Clear menu updates and a comforting khichuri on Saturdays.",
@@ -702,7 +912,7 @@ const providerSeeds = [
     vegetarian: true,
     jainFriendly: false,
     menuOffset: 0,
-    image: "photo-1600891964599-f61ba0e24092",
+    image: "photo-1555939594-58d7cb561ad1",
     introduction:
       "Generous Punjabi vegetarian meals, with fresh parathas and slow-cooked dals.",
     review: "The parathas are fresh and the lunch portions are generous.",
@@ -721,7 +931,7 @@ const providerSeeds = [
     vegetarian: true,
     jainFriendly: false,
     menuOffset: 3,
-    image: "photo-1603894584373-5ac82b2ae398",
+    image: "photo-1589302168068-964664d93dc0",
     introduction:
       "A family-run kitchen preparing everyday Punjabi meals and weekend specials.",
     review: "Their rajma chawal and Sunday thali are both excellent.",
@@ -740,7 +950,7 @@ const providerSeeds = [
     vegetarian: true,
     jainFriendly: false,
     menuOffset: 0,
-    image: "photo-1546069901-ba9599a7e63c",
+    image: "photo-1551504734-5ee1c4a1479b",
     introduction:
       "Kerala vegetarian meals made with coconut, curry leaves and seasonal produce.",
     review: "The appam and vegetable stew are a favourite in our home.",
@@ -764,7 +974,7 @@ const providerSeeds = [
       "Chicken curry with rice",
     ],
     menuOffset: 2,
-    image: "photo-1668236543090-82eba5ee5976",
+    image: "photo-1546069901-ba9599a7e63c",
     introduction:
       "A rotating Kerala home menu with rice, thoran and comforting vegetable curries.",
     review: "Neatly packed, well-seasoned meals with a good weekly variety.",
@@ -783,7 +993,7 @@ const providerSeeds = [
     vegetarian: true,
     jainFriendly: false,
     menuOffset: 0,
-    image: "photo-1589302168068-964664d93dc0",
+    image: "photo-1555126634-323283e090fa",
     introduction:
       "Andhra and Telangana vegetarian meals with pappu, rice and fresh chutneys.",
     review: "Authentic flavours, with a different pappu or kura every day.",
@@ -807,7 +1017,7 @@ const providerSeeds = [
       "Egg pulusu with rice",
     ],
     menuOffset: 3,
-    image: "photo-1631515242808-497c3fbd3972",
+    image: "photo-1626777552726-4a6b54c97e46",
     introduction:
       "Everyday Andhra-style vegetarian cooking, prepared in a small home kitchen.",
     review: "The pulihora and pappu meals are flavourful and filling.",
@@ -845,7 +1055,7 @@ const providerSeeds = [
     vegetarian: true,
     jainFriendly: false,
     menuOffset: 3,
-    image: "photo-1546069901-ba9599a7e63c",
+    image: "photo-1567188040759-fb8a883dc6d8",
     introduction:
       "Fresh vegetarian meal boxes with mindful portions and daily seasonal sides.",
     review: "The salads and millet meals are fresh and filling.",
@@ -864,7 +1074,7 @@ const providerSeeds = [
     vegetarian: true,
     jainFriendly: true,
     menuOffset: 0,
-    image: "photo-1547592180-85f173990554",
+    image: "photo-1574484284002-952d92456975",
     introduction:
       "Jain vegetarian meals prepared without onion, garlic or root vegetables.",
     review: "The kitchen takes dietary requests seriously and labels each dish.",
@@ -883,7 +1093,7 @@ const providerSeeds = [
     vegetarian: true,
     jainFriendly: true,
     menuOffset: 3,
-    image: "photo-1512621776951-a57141f2eefd",
+    image: "photo-1540189549336-e6e99c3679fe",
     introduction:
       "Simple Jain thalis cooked fresh daily with clearly shared ingredient notes.",
     review: "Dependable weekly plan and careful Jain meal preparation.",
@@ -902,7 +1112,7 @@ const providerSeeds = [
     vegetarian: true,
     jainFriendly: false,
     menuOffset: 0,
-    image: "photo-1546069901-ba9599a7e63c",
+    image: "photo-1606313564200-e75d5e30476c",
     introduction:
       "Simple vegetarian home food with familiar dishes and no-fuss portions.",
     review: "Great weekday meals when you want something straightforward.",
@@ -921,41 +1131,427 @@ const providerSeeds = [
     vegetarian: true,
     jainFriendly: true,
     menuOffset: 3,
-    image: "photo-1600891964599-f61ba0e24092",
+    image: "photo-1529006557810-274b9b2fc783",
     introduction:
       "Fresh vegetarian meals cooked each morning with seasonal vegetables.",
     review: "Affordable, homestyle food with helpful weekly menu updates.",
   },
+  {
+    id: "udupi-amma-kitchen",
+    name: "Udupi Amma's Kitchen",
+    categoryId: "coastal-karnataka",
+    area: "Hebbal",
+    rating: 4.8,
+    reviewCount: 342,
+    pricePerMeal: 155,
+    weeklySubscriptionPrice: 949,
+    monthlySubscriptionPrice: 3599,
+    mealsAvailable: ["Breakfast", "Lunch", "Dinner"],
+    vegetarian: true,
+    jainFriendly: false,
+    menuOffset: 0,
+    image: "photo-1544787219-7f47ccb76574",
+    introduction:
+      "Udupi-style vegetarian meals and fresh breakfast tiffins from a family kitchen.",
+    review: "The neer dosa and homestyle sambar are consistently delicious.",
+  },
+  {
+    id: "karavali-mane",
+    name: "Karavali Mane",
+    categoryId: "coastal-karnataka",
+    area: "Yelahanka",
+    rating: 4.5,
+    reviewCount: 193,
+    pricePerMeal: 175,
+    weeklySubscriptionPrice: 1049,
+    monthlySubscriptionPrice: 3999,
+    mealsAvailable: ["Lunch", "Dinner"],
+    vegetarian: false,
+    jainFriendly: false,
+    nonVegetarianOptions: [
+      "Coastal fish curry with rice",
+      "Chicken gassi with neer dosa",
+      "Egg sukka with rice",
+    ],
+    menuOffset: 2,
+    image: "photo-1519708227418-c8fd9a32b7a2",
+    introduction:
+      "Coastal Karnataka rice meals with vegetarian and fresh seafood options.",
+    review: "The coastal flavours are excellent and the portions are generous.",
+  },
+  {
+    id: "tamil-veedu-meals",
+    name: "Tamil Veedu Meals",
+    categoryId: "tamil-homestyle",
+    area: "Bommanahalli",
+    rating: 4.7,
+    reviewCount: 284,
+    pricePerMeal: 140,
+    weeklySubscriptionPrice: 859,
+    monthlySubscriptionPrice: 3249,
+    mealsAvailable: ["Breakfast", "Lunch", "Dinner"],
+    vegetarian: true,
+    jainFriendly: false,
+    menuOffset: 0,
+    image: "photo-1569718212165-3a8278d5f624",
+    introduction:
+      "Everyday Tamil meals with fresh chutneys, sambar and rotating rice dishes.",
+    review: "A dependable weekly menu with delicious pongal and lunch meals.",
+  },
+  {
+    id: "chettinad-home-kitchen",
+    name: "Chettinad Home Kitchen",
+    categoryId: "tamil-homestyle",
+    area: "Kalyan Nagar",
+    rating: 4.6,
+    reviewCount: 221,
+    pricePerMeal: 165,
+    weeklySubscriptionPrice: 999,
+    monthlySubscriptionPrice: 3799,
+    mealsAvailable: ["Lunch", "Dinner"],
+    vegetarian: false,
+    jainFriendly: false,
+    nonVegetarianOptions: [
+      "Chettinad chicken curry with rice",
+      "Pepper egg masala with chapati",
+      "Chicken kuzhambu with steamed rice",
+    ],
+    menuOffset: 3,
+    image: "photo-1569058242253-92a9c755a0ec",
+    introduction:
+      "A home kitchen for Tamil rice meals, with Chettinad-style non-veg specials.",
+    review: "The daily menu is flavourful and the meal timing is reliable.",
+  },
+  {
+    id: "goa-ghar-meals",
+    name: "Goa Ghar Meals",
+    categoryId: "goan",
+    area: "Sarjapur Road",
+    rating: 4.8,
+    reviewCount: 316,
+    pricePerMeal: 175,
+    weeklySubscriptionPrice: 1049,
+    monthlySubscriptionPrice: 3999,
+    mealsAvailable: ["Breakfast", "Lunch", "Dinner"],
+    vegetarian: true,
+    jainFriendly: false,
+    menuOffset: 0,
+    image: "photo-1559339352-11d035aa65de",
+    introduction:
+      "Goan home-style vegetarian meals with coconut curries and fresh poi.",
+    review: "The Goan thali is a lovely change from everyday meals.",
+  },
+  {
+    id: "konkan-tiffin-house",
+    name: "Konkan Tiffin House",
+    categoryId: "goan",
+    area: "KR Puram",
+    rating: 4.5,
+    reviewCount: 182,
+    pricePerMeal: 160,
+    weeklySubscriptionPrice: 969,
+    monthlySubscriptionPrice: 3699,
+    mealsAvailable: ["Lunch", "Dinner"],
+    vegetarian: false,
+    jainFriendly: false,
+    nonVegetarianOptions: [
+      "Goan fish curry with steamed rice",
+      "Chicken cafreal with poi",
+      "Prawn curry with rice",
+    ],
+    menuOffset: 2,
+    image: "photo-1555396273-367ea4eb4db5",
+    introduction:
+      "A rotating Konkan and Goan menu with fresh vegetarian and seafood meals.",
+    review: "Fresh flavours, clear menu updates and well-packed meals.",
+  },
+  {
+    id: "kashmir-zaika",
+    name: "Kashmir Zaika",
+    categoryId: "kashmiri",
+    area: "Yeshwanthpur",
+    rating: 4.6,
+    reviewCount: 206,
+    pricePerMeal: 170,
+    weeklySubscriptionPrice: 1029,
+    monthlySubscriptionPrice: 3899,
+    mealsAvailable: ["Breakfast", "Lunch", "Dinner"],
+    vegetarian: true,
+    jainFriendly: false,
+    menuOffset: 0,
+    image: "photo-1574071318508-1cdbab80d002",
+    introduction:
+      "Kashmiri vegetarian comfort food with fragrant rice and freshly prepared sides.",
+    review: "The rajma and dum aloo meals are especially comforting.",
+  },
+  {
+    id: "wazwan-home-table",
+    name: "Wazwan Home Table",
+    categoryId: "kashmiri",
+    area: "Peenya",
+    rating: 4.8,
+    reviewCount: 258,
+    pricePerMeal: 210,
+    weeklySubscriptionPrice: 1269,
+    monthlySubscriptionPrice: 4799,
+    mealsAvailable: ["Lunch", "Dinner"],
+    vegetarian: false,
+    jainFriendly: false,
+    nonVegetarianOptions: [
+      "Rogan josh with Kashmiri rice",
+      "Yakhni chicken with pulao",
+      "Kashmiri meat curry with girda",
+    ],
+    menuOffset: 3,
+    image: "photo-1565299624946-b28f40a0ae38",
+    introduction:
+      "A small kitchen serving Kashmiri rice meals with vegetarian and Wazwan-inspired specials.",
+    review: "The weekend specials are memorable and carefully packed.",
+  },
+  {
+    id: "odia-ghar-meals",
+    name: "Odia Ghar Meals",
+    categoryId: "odia",
+    area: "Rajarajeshwari Nagar",
+    rating: 4.7,
+    reviewCount: 274,
+    pricePerMeal: 145,
+    weeklySubscriptionPrice: 879,
+    monthlySubscriptionPrice: 3299,
+    mealsAvailable: ["Breakfast", "Lunch", "Dinner"],
+    vegetarian: true,
+    jainFriendly: false,
+    menuOffset: 0,
+    image: "photo-1550547660-d9450f859349",
+    introduction:
+      "Odia home cooking with seasonal vegetables, dalma and traditional rice meals.",
+    review: "The pakhala and dalma taste authentic and freshly made.",
+  },
+  {
+    id: "pakhala-kitchen",
+    name: "Pakhala Kitchen",
+    categoryId: "odia",
+    area: "Vijayanagar",
+    rating: 4.5,
+    reviewCount: 176,
+    pricePerMeal: 130,
+    weeklySubscriptionPrice: 789,
+    monthlySubscriptionPrice: 2999,
+    mealsAvailable: ["Lunch", "Dinner"],
+    vegetarian: true,
+    jainFriendly: true,
+    menuOffset: 3,
+    image: "photo-1555507036-ab1f4038808a",
+    introduction:
+      "Simple Odia vegetarian meals with rice, dalma and seasonal bhaja.",
+    review: "A good value home meal with a different regional flavour.",
+  },
+  {
+    id: "sindhi-rasoi",
+    name: "Sindhi Rasoi",
+    categoryId: "sindhi",
+    area: "Banashankari",
+    rating: 4.8,
+    reviewCount: 313,
+    pricePerMeal: 155,
+    weeklySubscriptionPrice: 949,
+    monthlySubscriptionPrice: 3599,
+    mealsAvailable: ["Breakfast", "Lunch", "Dinner"],
+    vegetarian: true,
+    jainFriendly: false,
+    menuOffset: 0,
+    image: "photo-1607920591413-4ec007e70023",
+    introduction:
+      "Sindhi family recipes including sai bhaji, koki and fresh dal pakwan.",
+    review: "The weekly menu is varied and the dal pakwan is a favourite.",
+  },
+  {
+    id: "sai-sindhi-kitchen",
+    name: "Sai Sindhi Kitchen",
+    categoryId: "sindhi",
+    area: "Hennur",
+    rating: 4.5,
+    reviewCount: 189,
+    pricePerMeal: 140,
+    weeklySubscriptionPrice: 849,
+    monthlySubscriptionPrice: 3199,
+    mealsAvailable: ["Lunch", "Dinner"],
+    vegetarian: true,
+    jainFriendly: false,
+    menuOffset: 2,
+    image: "photo-1626700051175-6818013e1d4f",
+    introduction:
+      "Freshly cooked Sindhi vegetarian meals with homestyle rice and curries.",
+    review: "The portions are generous and the food arrives neatly packed.",
+  },
 ];
 
 const areaNeighbors = {
-  "Koramangala": ["BTM Layout", "HSR Layout"],
-  "HSR Layout": ["Koramangala", "Bellandur"],
-  "Indiranagar": ["Domlur", "Whitefield"],
-  "Jayanagar": ["JP Nagar", "Basavanagudi"],
-  "BTM Layout": ["Jayanagar", "Koramangala"],
-  "Marathahalli": ["Whitefield", "Bellandur"],
-  "Whitefield": ["Marathahalli", "Brookefield"],
-  "Bellandur": ["HSR Layout", "Marathahalli"],
-  "Malleshwaram": ["Rajajinagar", "Basavanagudi"],
-  "Frazer Town": ["Indiranagar", "MG Road"],
-  "JP Nagar": ["Jayanagar", "BTM Layout"],
-  "Basavanagudi": ["Jayanagar", "Malleshwaram"],
-  "Electronic City": ["BTM Layout", "HSR Layout"],
-  "Domlur": ["Indiranagar", "Koramangala"],
+  Koramangala: ["BTM Layout", "HSR Layout"],
+  "HSR Layout": ["Koramangala", "Bellandur", "Sarjapur Road"],
+  Indiranagar: ["Domlur", "Whitefield", "Kalyan Nagar"],
+  Jayanagar: ["JP Nagar", "Basavanagudi", "Banashankari"],
+  "BTM Layout": ["Jayanagar", "Koramangala", "Bommanahalli"],
+  Marathahalli: ["Whitefield", "Bellandur", "KR Puram"],
+  Whitefield: ["Marathahalli", "Brookefield", "KR Puram"],
+  Bellandur: ["HSR Layout", "Marathahalli", "Sarjapur Road"],
+  Malleshwaram: ["Rajajinagar", "Basavanagudi", "Hebbal"],
+  "Frazer Town": ["Indiranagar", "MG Road", "Kalyan Nagar"],
+  "JP Nagar": ["Jayanagar", "BTM Layout", "Banashankari"],
+  Basavanagudi: ["Jayanagar", "Malleshwaram", "Vijayanagar"],
+  "Electronic City": [
+    "BTM Layout",
+    "HSR Layout",
+    "Bommanahalli",
+    "Sarjapur Road",
+  ],
+  Domlur: ["Indiranagar", "Koramangala"],
+  Yelahanka: ["Hebbal", "Hennur"],
+  Hebbal: ["Yelahanka", "Hennur", "Malleshwaram"],
+  Yeshwanthpur: ["Peenya", "Rajajinagar"],
+  Peenya: ["Yeshwanthpur", "Rajajinagar"],
+  "Rajarajeshwari Nagar": ["Vijayanagar", "Banashankari", "Kengeri"],
+  Vijayanagar: ["Rajajinagar", "Basavanagudi", "Rajarajeshwari Nagar"],
+  Banashankari: ["Jayanagar", "JP Nagar", "Rajarajeshwari Nagar"],
+  "Sarjapur Road": ["Bellandur", "HSR Layout", "Electronic City"],
+  "Kalyan Nagar": ["Hennur", "Indiranagar", "Frazer Town"],
+  "KR Puram": ["Whitefield", "Marathahalli", "Hennur"],
+  Hennur: ["Kalyan Nagar", "Hebbal", "KR Puram"],
+  Bommanahalli: ["BTM Layout", "Electronic City"],
+  Kengeri: ["Rajarajeshwari Nagar", "Vijayanagar"],
 };
 
-const galleryImageIds = [
-  "photo-1603894584373-5ac82b2ae398",
-  "photo-1668236543090-82eba5ee5976",
-  "photo-1546069901-ba9599a7e63c",
-  "photo-1589302168068-964664d93dc0",
-];
+const areaCoordinates = {
+  "Koramangala": { latitude: 12.9352, longitude: 77.6245 },
+  "HSR Layout": { latitude: 12.9116, longitude: 77.6389 },
+  "Indiranagar": { latitude: 12.9784, longitude: 77.6408 },
+  "Jayanagar": { latitude: 12.925, longitude: 77.5938 },
+  "BTM Layout": { latitude: 12.9166, longitude: 77.6101 },
+  "Marathahalli": { latitude: 12.9591, longitude: 77.6974 },
+  "Whitefield": { latitude: 12.9698, longitude: 77.75 },
+  "Bellandur": { latitude: 12.9258, longitude: 77.6761 },
+  "Malleshwaram": { latitude: 13.0035, longitude: 77.57 },
+  "Frazer Town": { latitude: 12.9987, longitude: 77.6143 },
+  "JP Nagar": { latitude: 12.9077, longitude: 77.585 },
+  "Basavanagudi": { latitude: 12.9425, longitude: 77.568 },
+  "Electronic City": { latitude: 12.8452, longitude: 77.6602 },
+  "Domlur": { latitude: 12.9609, longitude: 77.6387 },
+  "MG Road": { latitude: 12.9756, longitude: 77.605 },
+  "Rajajinagar": { latitude: 13.0108, longitude: 77.555 },
+  "Brookefield": { latitude: 12.9667, longitude: 77.7163 },
+  Yelahanka: { latitude: 13.1007, longitude: 77.5963 },
+  Hebbal: { latitude: 13.0358, longitude: 77.597 },
+  Yeshwanthpur: { latitude: 13.028, longitude: 77.5407 },
+  Peenya: { latitude: 13.0329, longitude: 77.5273 },
+  "Rajarajeshwari Nagar": { latitude: 12.9274, longitude: 77.5154 },
+  Vijayanagar: { latitude: 12.9719, longitude: 77.5314 },
+  Banashankari: { latitude: 12.9255, longitude: 77.5468 },
+  "Sarjapur Road": { latitude: 12.9102, longitude: 77.6873 },
+  "Kalyan Nagar": { latitude: 13.0221, longitude: 77.6403 },
+  "KR Puram": { latitude: 13.0075, longitude: 77.6959 },
+  Hennur: { latitude: 13.0358, longitude: 77.6431 },
+  Bommanahalli: { latitude: 12.8996, longitude: 77.6176 },
+  Kengeri: { latitude: 12.9177, longitude: 77.4838 },
+};
+
+const providerLogistics = {
+  "maa-ki-rasoi": { deliveryRadiusKm: 5, estimatedDeliveryMinutes: 35 },
+  "ghar-ka-zaika": { deliveryRadiusKm: 4, estimatedDeliveryMinutes: 40 },
+  "amma-tiffin-house": { deliveryRadiusKm: 5, estimatedDeliveryMinutes: 30 },
+  "idli-mane": { deliveryRadiusKm: 4, estimatedDeliveryMinutes: 35 },
+  "aai-kitchen": { deliveryRadiusKm: 4, estimatedDeliveryMinutes: 40 },
+  "pune-tadka-home": { deliveryRadiusKm: 5, estimatedDeliveryMinutes: 45 },
+  "hetals-gujarati-kitchen": {
+    deliveryRadiusKm: 5,
+    estimatedDeliveryMinutes: 35,
+  },
+  "shree-thali-home": { deliveryRadiusKm: 4, estimatedDeliveryMinutes: 40 },
+  "marwari-ghar": { deliveryRadiusKm: 5, estimatedDeliveryMinutes: 35 },
+  "jaipur-home-thali": { deliveryRadiusKm: 4, estimatedDeliveryMinutes: 40 },
+  "banglar-rannaghor": {
+    deliveryRadiusKm: 5,
+    estimatedDeliveryMinutes: 35,
+  },
+  "mishti-home-food": { deliveryRadiusKm: 4, estimatedDeliveryMinutes: 40 },
+  "punjab-de-ghar": { deliveryRadiusKm: 5, estimatedDeliveryMinutes: 35 },
+  "amritsar-family-kitchen": {
+    deliveryRadiusKm: 4,
+    estimatedDeliveryMinutes: 40,
+  },
+  "amma-kerala-kitchen": {
+    deliveryRadiusKm: 4,
+    estimatedDeliveryMinutes: 35,
+  },
+  "malabar-home-meals": { deliveryRadiusKm: 5, estimatedDeliveryMinutes: 40 },
+  "telangana-ruchulu": { deliveryRadiusKm: 5, estimatedDeliveryMinutes: 35 },
+  "andhra-home-kitchen": {
+    deliveryRadiusKm: 4,
+    estimatedDeliveryMinutes: 40,
+  },
+  "green-plate-kitchen": { deliveryRadiusKm: 4, estimatedDeliveryMinutes: 30 },
+  "fit-ghar-meals": { deliveryRadiusKm: 5, estimatedDeliveryMinutes: 35 },
+  "shuddh-jain-rasoi": { deliveryRadiusKm: 4, estimatedDeliveryMinutes: 40 },
+  "jain-home-food": { deliveryRadiusKm: 5, estimatedDeliveryMinutes: 35 },
+  "everyday-veg-kitchen": {
+    deliveryRadiusKm: 4,
+    estimatedDeliveryMinutes: 40,
+  },
+  "annapurna-home-meals": {
+    deliveryRadiusKm: 5,
+    estimatedDeliveryMinutes: 35,
+  },
+  "udupi-amma-kitchen": { deliveryRadiusKm: 5, estimatedDeliveryMinutes: 35 },
+  "karavali-mane": { deliveryRadiusKm: 6, estimatedDeliveryMinutes: 45 },
+  "tamil-veedu-meals": { deliveryRadiusKm: 5, estimatedDeliveryMinutes: 35 },
+  "chettinad-home-kitchen": {
+    deliveryRadiusKm: 5,
+    estimatedDeliveryMinutes: 40,
+  },
+  "goa-ghar-meals": { deliveryRadiusKm: 5, estimatedDeliveryMinutes: 40 },
+  "konkan-tiffin-house": {
+    deliveryRadiusKm: 5,
+    estimatedDeliveryMinutes: 45,
+  },
+  "kashmir-zaika": { deliveryRadiusKm: 5, estimatedDeliveryMinutes: 40 },
+  "wazwan-home-table": { deliveryRadiusKm: 5, estimatedDeliveryMinutes: 45 },
+  "odia-ghar-meals": { deliveryRadiusKm: 5, estimatedDeliveryMinutes: 35 },
+  "pakhala-kitchen": { deliveryRadiusKm: 4, estimatedDeliveryMinutes: 40 },
+  "sindhi-rasoi": { deliveryRadiusKm: 5, estimatedDeliveryMinutes: 35 },
+  "sai-sindhi-kitchen": { deliveryRadiusKm: 5, estimatedDeliveryMinutes: 40 },
+};
+
+const providerCountsByArea = providerSeeds.reduce((counts, provider) => {
+  counts.set(provider.area, (counts.get(provider.area) || 0) + 1);
+  return counts;
+}, new Map());
+const providerIndicesByArea = new Map();
 
 export const tiffinProviders = providerSeeds.map((provider, providerIndex) => {
   const category = homeTiffinCategories.find(
     ({ id }) => id === provider.categoryId,
   );
+  const coordinates = areaCoordinates[provider.area];
+  const logistics = providerLogistics[provider.id];
+  if (!coordinates) {
+    throw new Error(`Missing coordinates for provider area: ${provider.area}`);
+  }
+  if (!logistics) {
+    throw new Error(`Missing delivery settings for provider: ${provider.id}`);
+  }
+  const providerIndexInArea = providerIndicesByArea.get(provider.area) || 0;
+  providerIndicesByArea.set(provider.area, providerIndexInArea + 1);
+  const providersInArea = providerCountsByArea.get(provider.area);
+  const offsetKm =
+    providersInArea > 1 ? 0.12 + providerIndexInArea * 0.07 : 0;
+  const angle =
+    -Math.PI / 2 + (2 * Math.PI * providerIndexInArea) / providersInArea;
+  const latitude =
+    coordinates.latitude + (offsetKm / 111.32) * Math.cos(angle);
+  const longitude =
+    coordinates.longitude +
+    (offsetKm /
+      (111.32 * Math.cos((coordinates.latitude * Math.PI) / 180))) *
+      Math.sin(angle);
   const menu = weeklyDishCycles[provider.categoryId];
   const weeklyMenu = DAYS.map((day, dayIndex) => ({
     day,
@@ -992,13 +1588,20 @@ export const tiffinProviders = providerSeeds.map((provider, providerIndex) => {
 
   return {
     ...provider,
+    ...coordinates,
+    ...logistics,
+    latitude,
+    longitude,
     city: "Bengaluru",
     cuisine: category.name,
     image: foodPhoto(provider.image),
     gallery: [
       category.image,
       foodPhoto(provider.image, 480),
-      foodPhoto(galleryImageIds[providerIndex % galleryImageIds.length], 480),
+      foodPhoto(
+        providerSeeds[(providerIndex + 1) % providerSeeds.length].image,
+        480,
+      ),
     ],
     serviceableAreas,
     deliveryAvailability: "Daily, 7:00 AM-10:00 PM",
@@ -1026,3 +1629,16 @@ export const tiffinProviders = providerSeeds.map((provider, providerIndex) => {
 export const tiffinAreas = [
   ...new Set(tiffinProviders.flatMap(({ serviceableAreas }) => serviceableAreas)),
 ].sort((first, second) => first.localeCompare(second));
+
+export const homeTiffinLocations = tiffinAreas.map((area) => {
+  const coordinates = areaCoordinates[area];
+  if (!coordinates) {
+    throw new Error(`Missing map coordinates for Bengaluru area: ${area}`);
+  }
+
+  return {
+    area,
+    city: "Bengaluru",
+    ...coordinates,
+  };
+});

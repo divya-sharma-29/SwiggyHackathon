@@ -1,17 +1,38 @@
 import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
+import { ArrowLeft, Search } from "lucide-react";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import FoodImage from "../components/FoodImage";
+import LocationPicker from "../components/tiffin/LocationPicker";
 import ProviderCard from "../components/tiffin/ProviderCard";
+import ProviderMap from "../components/tiffin/ProviderMap";
 import {
   homeTiffinCategories,
   tiffinAreas,
   tiffinProviders,
 } from "../data/homeTiffinData";
+import useHomeTiffinLocation from "../hooks/useHomeTiffinLocation";
+import {
+  getLocationAwareProviders,
+  providerDeliveryStatusLabels,
+} from "../utils/homeTiffinLocation";
 
 export default function HomeTiffin() {
+  const navigate = useNavigate();
+  const { categoryId: routeCategoryId } = useParams();
+  const {
+    detectCurrentLocation,
+    isLocating,
+    location,
+    locationError,
+    locationSearch,
+    setLocationSearch,
+    submitLocationSearch,
+    suggestions,
+  } = useHomeTiffinLocation();
   const [query, setQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("");
   const [budget, setBudget] = useState("all");
+  const [maxDistance, setMaxDistance] = useState("10");
+  const [deliveryFilter, setDeliveryFilter] = useState("all");
   const [diet, setDiet] = useState("all");
   const [mealTime, setMealTime] = useState("all");
   const [minimumRating, setMinimumRating] = useState("all");
@@ -19,10 +40,34 @@ export default function HomeTiffin() {
   const [comparedIds, setComparedIds] = useState([]);
   const [compareError, setCompareError] = useState("");
 
+  const locationAwareProviders = useMemo(
+    () => getLocationAwareProviders(tiffinProviders, location),
+    [location],
+  );
+  const activeCategory = homeTiffinCategories.find(
+    ({ id }) => id === routeCategoryId,
+  );
+  const categoryProviders = locationAwareProviders.filter(
+    (provider) => !routeCategoryId || provider.categoryId === routeCategoryId,
+  );
+  const nearbyMapProviders = useMemo(
+    () =>
+      categoryProviders.filter(
+        (provider) =>
+          !location ||
+          maxDistance === "all" ||
+          provider.distanceKm <= Number(maxDistance),
+      ),
+    [categoryProviders, location, maxDistance],
+  );
+  const availableProviderCount = categoryProviders.filter(
+    ({ deliveryStatus }) => deliveryStatus === "available",
+  ).length;
+
   const visibleProviders = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
 
-    return tiffinProviders.filter((provider) => {
+    return locationAwareProviders.filter((provider) => {
       const category = homeTiffinCategories.find(
         ({ id }) => id === provider.categoryId,
       );
@@ -43,9 +88,15 @@ export default function HomeTiffin() {
       const matchesQuery =
         !normalizedQuery || searchableText.includes(normalizedQuery);
       const matchesCategory =
-        !selectedCategory || provider.categoryId === selectedCategory;
+        !routeCategoryId || provider.categoryId === routeCategoryId;
       const matchesBudget =
         budget === "all" || provider.pricePerMeal <= Number(budget);
+      const matchesDistance =
+        !location ||
+        maxDistance === "all" ||
+        provider.distanceKm <= Number(maxDistance);
+      const matchesDelivery =
+        deliveryFilter === "all" || provider.deliveryStatus === "available";
       const matchesDiet =
         diet === "all" ||
         (diet === "vegetarian" && provider.vegetarian) ||
@@ -63,6 +114,8 @@ export default function HomeTiffin() {
         matchesQuery &&
         matchesCategory &&
         matchesBudget &&
+        matchesDistance &&
+        matchesDelivery &&
         matchesDiet &&
         matchesMeal &&
         matchesRating &&
@@ -71,16 +124,22 @@ export default function HomeTiffin() {
     });
   }, [
     budget,
+    deliveryFilter,
     diet,
+    location,
+    locationAwareProviders,
+    maxDistance,
     mealTime,
     minimumRating,
     query,
-    selectedCategory,
+    routeCategoryId,
     serviceArea,
   ]);
 
   const comparedProviders = comparedIds
-    .map((id) => tiffinProviders.find((provider) => provider.id === id))
+    .map((id) =>
+      locationAwareProviders.find((provider) => provider.id === id),
+    )
     .filter(Boolean);
 
   const toggleComparison = (providerId) => {
@@ -102,6 +161,8 @@ export default function HomeTiffin() {
     setQuery("");
     setSelectedCategory("");
     setBudget("all");
+    setMaxDistance("10");
+    setDeliveryFilter("all");
     setDiet("all");
     setMealTime("all");
     setMinimumRating("all");
@@ -112,12 +173,25 @@ export default function HomeTiffin() {
     <main className="page-shell content-page tiffin-page">
       <header className="tiffin-hero">
         <div>
-          <p className="tiffin-eyebrow">Homemade meals in Bengaluru</p>
-          <h1>Home Tiffin</h1>
-          <p>
-            Fresh, everyday meals from neighbourhood home kitchens. Explore
-            menus, compare plans and choose the days that work for you.
+          <p className="tiffin-eyebrow">
+            {activeCategory ? "Fresh home food, made nearby" : "Homemade meals in Bengaluru"}
           </p>
+          <h1>{activeCategory ? activeCategory.name : "Home Corner"}</h1>
+          <p>
+            {activeCategory
+              ? `Explore ${activeCategory.name.toLowerCase()} from Bengaluru home kitchens. Compare menus, delivery areas and meal plans.`
+              : "Fresh, everyday meals from neighbourhood home kitchens. Explore menus, compare plans and choose the days that work for you."}
+          </p>
+          <LocationPicker
+            isLocating={isLocating}
+            location={location}
+            locationError={locationError}
+            locationSearch={locationSearch}
+            onDetectLocation={detectCurrentLocation}
+            onLocationSearchChange={setLocationSearch}
+            onSubmitLocationSearch={submitLocationSearch}
+            suggestions={suggestions}
+          />
         </div>
         <div className="tiffin-search-field search-field">
           <Search size={20} aria-hidden="true" />
@@ -131,42 +205,79 @@ export default function HomeTiffin() {
         </div>
       </header>
 
-      <section
-        className="tiffin-category-section"
-        aria-labelledby="tiffin-category-heading"
-      >
-        <div className="tiffin-section-heading">
-          <div>
-            <p className="tiffin-eyebrow">Food made for every day</p>
-            <h2 id="tiffin-category-heading">Explore by cuisine</h2>
+      {routeCategoryId && (
+        <div className="tiffin-category-return">
+          <Link to="/home-tiffin" className="tiffin-back-link">
+            <ArrowLeft size={16} aria-hidden="true" />
+            <span>All cuisines</span>
+          </Link>
+          <span>
+            {categoryProviders.length} home kitchens for{" "}
+            {activeCategory?.name || "this cuisine"}
+          </span>
+        </div>
+      )}
+
+      {!routeCategoryId && (
+        <section
+          className="tiffin-category-section"
+          aria-labelledby="tiffin-category-heading"
+        >
+          <div className="tiffin-section-heading">
+            <div>
+              <p className="tiffin-eyebrow">Food made for every day</p>
+              <h2 id="tiffin-category-heading">Explore by cuisine</h2>
+            </div>
+            <p>Choose a cuisine to see matching home kitchens.</p>
           </div>
-          <p>Choose a cuisine to see matching home kitchens.</p>
-        </div>
-        <div className="tiffin-category-grid">
-          {homeTiffinCategories.map((category) => (
-            <button
-              className={`tiffin-category-card${selectedCategory === category.id ? " selected" : ""}`}
-              type="button"
-              key={category.id}
-              aria-pressed={selectedCategory === category.id}
-              onClick={() =>
-                setSelectedCategory((current) =>
-                  current === category.id ? "" : category.id,
-                )
-              }
-            >
-              <FoodImage
-                src={category.image}
-                alt=""
-                className="tiffin-category-image"
-              />
-              <span>{category.name}</span>
-            </button>
-          ))}
-        </div>
-      </section>
+          <div className="tiffin-category-grid">
+            {homeTiffinCategories.map((category) => (
+              <button
+                className="tiffin-category-card"
+                type="button"
+                key={category.id}
+                onClick={() =>
+                  navigate(`/home-tiffin/cuisine/${category.id}`)
+                }
+              >
+                <FoodImage
+                  src={category.image}
+                  alt=""
+                  className="tiffin-category-image"
+                />
+                <span>{category.name}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="tiffin-filters" aria-label="Filter home kitchens">
+        <label>
+          Distance
+          <select
+            value={maxDistance}
+            disabled={!location}
+            onChange={(event) => setMaxDistance(event.target.value)}
+          >
+            <option value="all">Any distance</option>
+            <option value="1">Within 1 km</option>
+            <option value="3">Within 3 km</option>
+            <option value="5">Within 5 km</option>
+            <option value="10">Within 10 km</option>
+          </select>
+        </label>
+        <label>
+          Delivery status
+          <select
+            value={deliveryFilter}
+            disabled={!location}
+            onChange={(event) => setDeliveryFilter(event.target.value)}
+          >
+            <option value="all">All nearby kitchens</option>
+            <option value="available">Delivering to this location</option>
+          </select>
+        </label>
         <label>
           Meal budget
           <select value={budget} onChange={(event) => setBudget(event.target.value)}>
@@ -231,16 +342,54 @@ export default function HomeTiffin() {
           <div>
             <p className="tiffin-eyebrow">Local kitchens, fresh every day</p>
             <h2 id="providers-heading">
-              {selectedCategory
-                ? homeTiffinCategories.find(({ id }) => id === selectedCategory)
-                    ?.name
-                : "Home food providers"}
+              {activeCategory ? `${activeCategory.name} home kitchens` : "Home food providers"}
             </h2>
           </div>
           <span className="tiffin-results-count">
             {visibleProviders.length} kitchens
+            {location && ` · ${availableProviderCount} delivering`}
           </span>
         </div>
+
+        {location && availableProviderCount === 0 && (
+          <p className="tiffin-no-delivery-message" role="status">
+            No providers can currently deliver to {location.label}. Nearby
+            kitchens may be outside their listed service areas or closed.
+            Choose another locality or try again during delivery hours.
+          </p>
+        )}
+
+        {(!routeCategoryId || location) && (
+          <section
+            className="tiffin-map-section"
+            aria-labelledby="tiffin-map-heading"
+          >
+            <div className="tiffin-section-heading">
+              <div>
+                <p className="tiffin-eyebrow">Explore nearby</p>
+                <h3 id="tiffin-map-heading">Home kitchens on the map</h3>
+              </div>
+              <p>
+                {location
+                  ? `Showing providers within ${maxDistance === "all" ? "any distance" : `${maxDistance} km`} of ${location.label}.`
+                  : "Set a delivery location to see nearby kitchens."}
+              </p>
+            </div>
+            <ProviderMap location={location} providers={nearbyMapProviders} />
+            {location && (
+              <div className="tiffin-map-legend" aria-label="Map marker legend">
+                <span className="available">Delivering</span>
+                <span className="unavailable">Currently unavailable</span>
+                <span className="outside-range">Outside delivery range</span>
+              </div>
+            )}
+            <p className="tiffin-map-note">
+              Kitchen markers show approximate neighbourhood locations.
+              Delivery eligibility is checked separately using each
+              provider&apos;s service area and radius.
+            </p>
+          </section>
+        )}
 
         {compareError && (
           <p className="tiffin-compare-error" role="status">
@@ -273,6 +422,8 @@ export default function HomeTiffin() {
                     <th scope="col">Provider</th>
                     <th scope="col">Cuisine</th>
                     <th scope="col">Rating</th>
+                    <th scope="col">Distance</th>
+                    <th scope="col">Delivery status</th>
                     <th scope="col">Per meal</th>
                     <th scope="col">Weekly plan</th>
                     <th scope="col">Monthly plan</th>
@@ -286,6 +437,14 @@ export default function HomeTiffin() {
                       <th scope="row">{provider.name}</th>
                       <td>{provider.cuisine}</td>
                       <td>{provider.rating.toFixed(1)} / 5</td>
+                      <td>
+                        {provider.distanceKm === null
+                          ? "Set a location"
+                          : `${provider.distanceKm.toFixed(1)} km`}
+                      </td>
+                      <td>
+                        {providerDeliveryStatusLabels[provider.deliveryStatus]}
+                      </td>
                       <td>₹{provider.pricePerMeal}</td>
                       <td>₹{provider.weeklySubscriptionPrice}</td>
                       <td>₹{provider.monthlySubscriptionPrice}</td>
@@ -317,13 +476,28 @@ export default function HomeTiffin() {
                 compared={comparedIds.includes(provider.id)}
                 compareDisabled={comparedIds.length >= 3}
                 onCompare={toggleComparison}
+                isNearest={
+                  provider.deliveryStatus === "available" &&
+                  provider.id ===
+                    visibleProviders.find(
+                      ({ deliveryStatus }) => deliveryStatus === "available",
+                    )?.id
+                }
+                location={location}
               />
             ))}
           </div>
         ) : (
           <div className="empty-results">
             <p>No home kitchens match these filters.</p>
-            <button className="secondary-button" type="button" onClick={clearFilters}>
+            <button
+              className="secondary-button"
+              type="button"
+              onClick={() => {
+                clearFilters();
+                if (routeCategoryId) navigate("/home-tiffin");
+              }}
+            >
               Show all providers
             </button>
           </div>

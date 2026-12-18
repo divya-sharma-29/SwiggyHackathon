@@ -38,6 +38,10 @@ const ResMenu = () => {
     feeDetails,
     image,
   } = restaurant;
+  const imageCredits = categories
+    .flatMap((category) => category.itemCards || [])
+    .map((item) => item?.card?.info)
+    .filter((info) => info?.imageCredit);
 
   return (
     <main className="page-shell menu-page">
@@ -93,6 +97,29 @@ const ResMenu = () => {
           </Link>
         </aside>
       </div>
+      {imageCredits.length > 0 && (
+        <details className="menu-image-credits">
+          <summary>Image credits</summary>
+          <ul>
+            {imageCredits.map((info) => (
+              <li key={info.id}>
+                {info.name}:{" "}
+                <a href={info.imageCredit.source} target="_blank" rel="noreferrer">
+                  {info.imageCredit.label}
+                </a>
+                {" · "}
+                <a
+                  href={info.imageCredit.licenseUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {info.imageCredit.license}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
       <ToastContainer position="bottom-right" autoClose={2500} />
     </main>
   );

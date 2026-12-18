@@ -3,6 +3,12 @@ const IMAGE_CDN =
 const imageUrl = (imageId) => `${IMAGE_CDN}${imageId}`;
 const unsplashImage = (imageId, width = 900) =>
   `https://images.unsplash.com/${imageId}?auto=format&fit=crop&w=${width}&q=80`;
+const commonsImageCredit = (author, file, license, licenseUrl) => ({
+  label: `${author} / Wikimedia Commons`,
+  source: `https://commons.wikimedia.org/wiki/File:${file}`,
+  license,
+  licenseUrl,
+});
 
 const restaurantImages = {
   zaitoon: "3dd95cf5d718da0f33ca7c161d3b1318",
@@ -656,6 +662,7 @@ function createAdditionalDish({
   description,
   isVeg,
   image,
+  imageCredit,
 }) {
   return {
     restaurantId,
@@ -664,7 +671,10 @@ function createAdditionalDish({
     price,
     description,
     isVeg: isVeg ? 1 : 0,
-    imageId: unsplashImage(image, 700),
+    imageId: image.startsWith("https://")
+      ? image
+      : unsplashImage(image, 700),
+    ...(imageCredit ? { imageCredit } : {}),
   };
 }
 
@@ -676,7 +686,14 @@ const additionalMenuCatalog = [
     price: 7900,
     description: "Soft tandoor-baked naan brushed with melted butter.",
     isVeg: true,
-    image: "photo-1603894584373-5ac82b2ae398",
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/2/23/GarlGarlic_Butter_Naan_Food_by_Ms_Ujwala_Kasambe_DSCN1136_%282%29.jpg",
+    imageCredit: commonsImageCredit(
+      "Dr. Raju Kasambe",
+      "GarlGarlic_Butter_Naan_Food_by_Ms_Ujwala_Kasambe_DSCN1136_(2).jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/",
+    ),
   }),
   createAdditionalDish({
     restaurantId: "punjabi-tadka-house",
@@ -685,7 +702,13 @@ const additionalMenuCatalog = [
     price: 16900,
     description: "Fluffy bhature served with slow-cooked Punjabi chole.",
     isVeg: true,
-    image: "photo-1631515242808-497c3fbd3972",
+    image: "https://upload.wikimedia.org/wikipedia/commons/7/76/Chole_Bhature_5.jpg",
+    imageCredit: commonsImageCredit(
+      "Gannu03",
+      "Chole_Bhature_5.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/",
+    ),
   }),
   createAdditionalDish({
     restaurantId: "punjabi-tadka-house",
@@ -694,7 +717,13 @@ const additionalMenuCatalog = [
     price: 15900,
     description: "Comforting rice and lentils tempered with cumin and ghee.",
     isVeg: true,
-    image: "photo-1547592180-85f173990554",
+    image: "https://upload.wikimedia.org/wikipedia/commons/9/9c/MoongDal_Khichdi.jpg",
+    imageCredit: commonsImageCredit(
+      "Mrudit161187",
+      "MoongDal_Khichdi.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/",
+    ),
   }),
   createAdditionalDish({
     restaurantId: "punjabi-tadka-house",
@@ -721,7 +750,14 @@ const additionalMenuCatalog = [
     price: 12900,
     description: "Steamed idlis with warming sambar and coconut chutney.",
     isVeg: true,
-    image: "photo-1546833999-b9f581a1996d",
+    image:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Idli_Sambar-Noida-UP-SP004.jpg/960px-Idli_Sambar-Noida-UP-SP004.jpg",
+    imageCredit: commonsImageCredit(
+      "Sutapa Pal",
+      "Idli_Sambar-Noida-UP-SP004.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/",
+    ),
   }),
   createAdditionalDish({
     restaurantId: "dragon-wok-express",
@@ -730,16 +766,30 @@ const additionalMenuCatalog = [
     price: 18900,
     description: "Wok-tossed noodles with vegetables and savoury sauces.",
     isVeg: true,
-    image: "photo-1569718212165-3a8278d5f624",
+    image:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Chinese_vegetable_stir_fry_noodles.jpg/960px-Chinese_vegetable_stir_fry_noodles.jpg",
+    imageCredit: commonsImageCredit(
+      "tednmiki",
+      "Chinese_vegetable_stir_fry_noodles.jpg",
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/",
+    ),
   }),
   createAdditionalDish({
     restaurantId: "dragon-wok-express",
     id: "veg-manchurian",
     name: "Veg Manchurian",
     price: 17900,
-    description: "Crispy vegetable bites tossed in tangy Manchurian sauce.",
+    description: "Crispy vegetable Manchurian balls with savoury Indo-Chinese seasoning.",
     isVeg: true,
-    image: "photo-1563245372-f21724e3856d",
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/f/f1/Veg_manchurian_Balls.jpg",
+    imageCredit: commonsImageCredit(
+      "Fatimahope",
+      "Veg_manchurian_Balls.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/",
+    ),
   }),
   createAdditionalDish({
     restaurantId: "napoli-oven",
@@ -748,7 +798,7 @@ const additionalMenuCatalog = [
     price: 23900,
     description: "Classic tomato, mozzarella and basil on a crisp crust.",
     isVeg: true,
-    image: "photo-1565299624946-b28f40a0ae38",
+    image: "photo-1574071318508-1cdbab80d002",
   }),
   createAdditionalDish({
     restaurantId: "napoli-oven",
@@ -757,7 +807,7 @@ const additionalMenuCatalog = [
     price: 31900,
     description: "Loaded with peppers, onion, mushrooms and mozzarella.",
     isVeg: true,
-    image: "photo-1574071318508-1cdbab80d002",
+    image: "photo-1565299624946-b28f40a0ae38",
   }),
   createAdditionalDish({
     restaurantId: "taco-fiesta",
@@ -766,7 +816,14 @@ const additionalMenuCatalog = [
     price: 22900,
     description: "Soft tacos with spiced vegetables, salsa and lime.",
     isVeg: true,
-    image: "photo-1551504734-5ee1c4a1479b",
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/e/ed/Vegetarian_tacos_at_Cabuche.jpg",
+    imageCredit: commonsImageCredit(
+      "CharlieOnTravel",
+      "Vegetarian_tacos_at_Cabuche.jpg",
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/",
+    ),
   }),
   createAdditionalDish({
     restaurantId: "taco-fiesta",
@@ -775,7 +832,14 @@ const additionalMenuCatalog = [
     price: 24900,
     description: "Toasted tortilla filled with melted cheese and peppers.",
     isVeg: true,
-    image: "photo-1555126634-323283e090fa",
+    image:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Quesadilla_-_no_audio.webm/960px-Quesadilla_-_no_audio.webm.jpg",
+    imageCredit: commonsImageCredit(
+      "rosatrieu",
+      "Quesadilla_-_no_audio.webm",
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/",
+    ),
   }),
   createAdditionalDish({
     restaurantId: "burger-junction-bengaluru",
@@ -838,7 +902,14 @@ const additionalMenuCatalog = [
     price: 15900,
     description: "Mumbai-style mashed vegetable bhaji with buttered pav.",
     isVeg: true,
-    image: "photo-1600891964599-f61ba0e24092",
+    image:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Pav_bhaji_SWW.jpg/960px-Pav_bhaji_SWW.jpg",
+    imageCredit: commonsImageCredit(
+      "Solowomanwalks",
+      "Pav_bhaji_SWW.jpg",
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/",
+    ),
   }),
   createAdditionalDish({
     restaurantId: "bengaluru-street-eats",
@@ -901,7 +972,14 @@ const additionalMenuCatalog = [
     price: 12900,
     description: "Crisp puris filled with potato, yogurt and sweet chutney.",
     isVeg: true,
-    image: "photo-1569058242253-92a9c755a0ec",
+    image:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Dahi_puri_3.jpg/500px-Dahi_puri_3.jpg",
+    imageCredit: commonsImageCredit(
+      "Vrindapl",
+      "Dahi_puri_3.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/",
+    ),
   }),
   createAdditionalDish({
     restaurantId: "dosa-express",
@@ -919,7 +997,14 @@ const additionalMenuCatalog = [
     price: 13900,
     description: "Soft idlis tossed in ghee and fragrant podi spice.",
     isVeg: true,
-    image: "photo-1546833999-b9f581a1996d",
+    image:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Idli_Sambar-Noida-UP-SP004.jpg/960px-Idli_Sambar-Noida-UP-SP004.jpg",
+    imageCredit: commonsImageCredit(
+      "Sutapa Pal",
+      "Idli_Sambar-Noida-UP-SP004.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/",
+    ),
   }),
   createAdditionalDish({
     restaurantId: "curry-leaf-kitchen",
@@ -928,7 +1013,14 @@ const additionalMenuCatalog = [
     price: 9900,
     description: "Crisp lentil doughnuts served with sambar and chutney.",
     isVeg: true,
-    image: "photo-1555939594-58d7cb561ad1",
+    image:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Crunchy_Crispy_Vada_pav.jpg/960px-Crunchy_Crispy_Vada_pav.jpg",
+    imageCredit: commonsImageCredit(
+      "Sharvarism",
+      "Crunchy_Crispy_Vada_pav.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/",
+    ),
   }),
   createAdditionalDish({
     restaurantId: "curry-leaf-kitchen",
@@ -937,7 +1029,13 @@ const additionalMenuCatalog = [
     price: 14900,
     description: "South Indian rice tempered with lemon, curry leaves and spice.",
     isVeg: true,
-    image: "photo-1512621776951-a57141f2eefd",
+    image: "https://upload.wikimedia.org/wikipedia/commons/7/71/Schezwan_fried_rice.jpg",
+    imageCredit: commonsImageCredit(
+      "Thamizhpparithi Maari",
+      "Schezwan_fried_rice.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/",
+    ),
   }),
   createAdditionalDish({
     restaurantId: "wok-and-roll",
@@ -1054,7 +1152,13 @@ const additionalMenuCatalog = [
     price: 11900,
     description: "Golden, crisp fries served with tomato dip.",
     isVeg: true,
-    image: "photo-1571091718767-18b5b1457add",
+    image: "https://upload.wikimedia.org/wikipedia/commons/8/83/French_Fries.JPG",
+    imageCredit: commonsImageCredit(
+      "StockSnap",
+      "French_Fries.JPG",
+      "CC0",
+      "https://creativecommons.org/publicdomain/zero/1.0/",
+    ),
   }),
   createAdditionalDish({
     restaurantId: "masala-junction-cafe",
@@ -1063,7 +1167,14 @@ const additionalMenuCatalog = [
     price: 4900,
     description: "Freshly brewed tea simmered with milk and warming spices.",
     isVeg: true,
-    image: "photo-1547592180-85f173990554",
+    image:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Masala_Chai.jpg/960px-Masala_Chai.jpg",
+    imageCredit: commonsImageCredit(
+      "Ganesh Mohan T",
+      "Masala_Chai.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/",
+    ),
   }),
 ];
 

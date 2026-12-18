@@ -103,6 +103,14 @@ const appRouter = createBrowserRouter([
         ),
       },
       {
+        path: "/home-tiffin/cuisine/:categoryId",
+        element: (
+          <Suspense fallback={<Loader />}>
+            <HomeTiffin />
+          </Suspense>
+        ),
+      },
+      {
         path: "/home-tiffin/:providerId",
         element: (
           <Suspense fallback={<Loader />}>

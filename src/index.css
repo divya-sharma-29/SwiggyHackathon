@@ -101,6 +101,13 @@ img {
   border-radius: 13px;
 }
 
+.brand-logo {
+  display: block;
+  width: 20px;
+  height: 29px;
+  object-fit: contain;
+}
+
 .delivery-location {
   display: flex;
   min-width: 150px;
@@ -748,6 +755,32 @@ img {
   color: var(--ink) !important;
   font-size: 13px !important;
   font-weight: 700;
+}
+
+.menu-image-credits {
+  margin-top: 24px;
+  padding: 14px 18px;
+  border: 1px solid #eadfd7;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.menu-image-credits summary {
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.menu-image-credits ul {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding-left: 18px;
+}
+
+.menu-image-credits a {
+  color: var(--orange-dark);
 }
 
 .menu-item-media {
@@ -1987,7 +2020,7 @@ img {
   letter-spacing: -1.2px;
 }
 
-.tiffin-hero > div:first-child > p:last-child {
+.tiffin-hero > div:first-child > p:last-of-type {
   max-width: 620px;
   margin: 0;
   color: var(--muted);
@@ -2006,6 +2039,114 @@ img {
 .tiffin-search-field {
   width: 100%;
   margin: 0;
+}
+
+.tiffin-location-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  margin-top: 20px;
+  padding: 14px;
+  border: 1px solid #f1d8cc;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.tiffin-current-location {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 9px;
+  color: var(--orange-dark);
+}
+
+.tiffin-current-location div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tiffin-current-location span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.tiffin-current-location strong {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 14px;
+  text-overflow: ellipsis;
+}
+
+.tiffin-location-form {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 7px 5px 10px;
+  border: 1px solid #e4e4e7;
+  border-radius: 9px;
+  color: var(--muted);
+}
+
+.tiffin-location-form input {
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+}
+
+.tiffin-location-form .secondary-button {
+  min-height: 34px;
+  padding: 0 10px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.tiffin-detect-location {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 1px solid #ffd1bb;
+  border-radius: 9px;
+  color: var(--orange-dark);
+  background: #fff8f4;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tiffin-detect-location:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.tiffin-location-privacy,
+.tiffin-location-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.tiffin-location-privacy {
+  color: var(--muted);
+}
+
+.tiffin-location-error {
+  color: #b42318;
 }
 
 .tiffin-section-heading {
@@ -2038,6 +2179,24 @@ img {
 .tiffin-plan-selector,
 .tiffin-reviews {
   margin-bottom: 42px;
+}
+
+.tiffin-category-return {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.tiffin-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--orange-dark);
+  font-weight: 700;
 }
 
 .tiffin-category-grid {
@@ -2083,7 +2242,7 @@ img {
 
 .tiffin-filters {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: end;
   gap: 12px;
   margin: 0 0 36px;
@@ -2137,6 +2296,173 @@ img {
   border-radius: 15px;
   background: #fff;
   box-shadow: 0 4px 16px rgba(20, 20, 20, 0.035);
+}
+
+.tiffin-provider-location-facts,
+.tiffin-provider-statuses,
+.tiffin-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tiffin-provider-location-facts {
+  color: #555761;
+  font-size: 11px;
+}
+
+.tiffin-provider-location-facts span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tiffin-provider-location-facts svg {
+  color: var(--orange);
+}
+
+.tiffin-provider-statuses {
+  margin-top: 9px;
+}
+
+.tiffin-delivery-badge,
+.tiffin-popular-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.tiffin-delivery-badge-available {
+  color: #126b38;
+  background: #e8f6ec;
+}
+
+.tiffin-delivery-badge-unavailable {
+  color: #805900;
+  background: #fff4d5;
+}
+
+.tiffin-delivery-badge-outside-range,
+.tiffin-delivery-badge-location-required {
+  color: #5e6069;
+  background: #f0f0f2;
+}
+
+.tiffin-popular-badge {
+  color: #9a3e00;
+  background: #fff0e6;
+}
+
+.tiffin-no-delivery-message,
+.tiffin-order-unavailable {
+  padding: 12px 14px;
+  border: 1px solid #ffd8c6;
+  border-radius: 10px;
+  color: #754121;
+  background: #fff8f4;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.tiffin-map-section {
+  margin: 0 0 32px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.tiffin-provider-map,
+.tiffin-map-placeholder {
+  width: 100%;
+  height: 360px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f1f3f1;
+}
+
+.tiffin-map-placeholder {
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.tiffin-map-marker span {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
+}
+
+.tiffin-map-marker-available span {
+  background: #168a4a;
+}
+
+.tiffin-map-marker-unavailable span {
+  background: #d89600;
+}
+
+.tiffin-map-marker-outside-range span,
+.tiffin-map-marker-location-required span {
+  background: #858791;
+}
+
+.tiffin-map-user-marker span {
+  display: block;
+  width: 42px;
+  padding: 5px 3px;
+  border: 2px solid #fff;
+  border-radius: 7px;
+  color: #fff;
+  background: var(--orange);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.35);
+  font-size: 11px;
+  font-weight: 750;
+  text-align: center;
+}
+
+.tiffin-map-legend {
+  margin-top: 11px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.tiffin-map-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.tiffin-map-legend span::before {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border-radius: 50%;
+  content: "";
+}
+
+.tiffin-map-legend .available::before {
+  background: #168a4a;
+}
+
+.tiffin-map-legend .unavailable::before {
+  background: #d89600;
+}
+
+.tiffin-map-legend .outside-range::before {
+  background: #858791;
 }
 
 .tiffin-provider-image {
@@ -2658,6 +2984,25 @@ img {
     margin-top: 16px;
   }
 
+  .tiffin-location-picker {
+    grid-template-columns: 1fr;
+  }
+
+  .tiffin-current-location,
+  .tiffin-location-privacy,
+  .tiffin-location-error {
+    grid-column: auto;
+  }
+
+  .tiffin-detect-location {
+    justify-self: start;
+  }
+
+  .tiffin-provider-map,
+  .tiffin-map-placeholder {
+    height: 300px;
+  }
+
   .tiffin-section-heading {
     align-items: flex-start;
     flex-direction: column;
@@ -2665,6 +3010,12 @@ img {
 
   .tiffin-section-heading > p {
     text-align: left;
+  }
+
+  .tiffin-category-return {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
   }
 
   .tiffin-category-grid {

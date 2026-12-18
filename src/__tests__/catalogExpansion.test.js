@@ -40,7 +40,24 @@ test("new restaurants each have distinct image-backed dishes associated with the
     expect(card.info.description).toBeTruthy();
     expect(card.info.price).toBeGreaterThan(0);
     expect([0, 1]).toContain(card.info.isVeg);
-    expect(card.info.imageId).toMatch(/^https:\/\/images\.unsplash\.com\//);
+    expect(card.info.imageId).toMatch(
+      /^https:\/\/(images\.unsplash\.com|upload\.wikimedia\.org|thumb\.wikimedia\.org)\//,
+    );
+  });
+});
+
+test("Veg Manchurian uses a matching photo and retains license attribution data", () => {
+  const manchurian = newRestaurants
+    .flatMap(({ id }) =>
+      restaurantMenus[id].categories.flatMap(({ itemCards }) => itemCards),
+    )
+    .find(({ card }) => card.info.name === "Veg Manchurian");
+
+  expect(manchurian.card.info.imageId).toContain("Veg_manchurian_Balls.jpg");
+  expect(manchurian.card.info.imageCredit).toMatchObject({
+    label: "Fatimahope / Wikimedia Commons",
+    source: "https://commons.wikimedia.org/wiki/File:Veg_manchurian_Balls.jpg",
+    license: "CC BY-SA 4.0",
   });
 });
 
