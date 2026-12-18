@@ -53,6 +53,21 @@ const AppLayout = () => {
   );
 };
 
+const repositoryBasePath =
+  window.location.hostname.endsWith(".github.io") ||
+  window.location.pathname.startsWith("/SwiggyHackathon")
+    ? "/SwiggyHackathon"
+    : "/";
+
+const redirectPath = new URLSearchParams(window.location.search).get("redirect");
+if (redirectPath) {
+  window.history.replaceState(
+    null,
+    "",
+    `${repositoryBasePath}${redirectPath}`.replace(/\/+/g, "/"),
+  );
+}
+
 const appRouter = createBrowserRouter([
   {
     path: "/",
@@ -137,7 +152,9 @@ const appRouter = createBrowserRouter([
     ],
     errorElement: <Error />,
   },
-]);
+], {
+  basename: repositoryBasePath,
+});
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SwiggyHackathon</title>
+  </head>
+  <body>
+    <script>
+      const repositoryBase = "/SwiggyHackathon";
+      const requestedPath =
+        window.location.pathname.startsWith(repositoryBase)
+          ? window.location.pathname.slice(repositoryBase.length)
+          : window.location.pathname;
+      window.location.replace(
+        `${repositoryBase}/?redirect=${encodeURIComponent(
+          `${requestedPath}${window.location.search}${window.location.hash}`,
+        )}`,
+      );
+    </script>
+  </body>
+</html>
