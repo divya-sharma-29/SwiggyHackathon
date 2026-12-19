@@ -4,7 +4,6 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import FoodImage from "../components/FoodImage";
 import LocationPicker from "../components/tiffin/LocationPicker";
 import ProviderCard from "../components/tiffin/ProviderCard";
-import ProviderMap from "../components/tiffin/ProviderMap";
 import {
   homeTiffinCategories,
   tiffinAreas,
@@ -49,16 +48,6 @@ export default function HomeTiffin() {
   );
   const categoryProviders = locationAwareProviders.filter(
     (provider) => !routeCategoryId || provider.categoryId === routeCategoryId,
-  );
-  const nearbyMapProviders = useMemo(
-    () =>
-      categoryProviders.filter(
-        (provider) =>
-          !location ||
-          maxDistance === "all" ||
-          provider.distanceKm <= Number(maxDistance),
-      ),
-    [categoryProviders, location, maxDistance],
   );
   const availableProviderCount = categoryProviders.filter(
     ({ deliveryStatus }) => deliveryStatus === "available",
@@ -357,38 +346,6 @@ export default function HomeTiffin() {
             kitchens may be outside their listed service areas or closed.
             Choose another locality or try again during delivery hours.
           </p>
-        )}
-
-        {(!routeCategoryId || location) && (
-          <section
-            className="tiffin-map-section"
-            aria-labelledby="tiffin-map-heading"
-          >
-            <div className="tiffin-section-heading">
-              <div>
-                <p className="tiffin-eyebrow">Explore nearby</p>
-                <h3 id="tiffin-map-heading">Home kitchens on the map</h3>
-              </div>
-              <p>
-                {location
-                  ? `Showing providers within ${maxDistance === "all" ? "any distance" : `${maxDistance} km`} of ${location.label}.`
-                  : "Set a delivery location to see nearby kitchens."}
-              </p>
-            </div>
-            <ProviderMap location={location} providers={nearbyMapProviders} />
-            {location && (
-              <div className="tiffin-map-legend" aria-label="Map marker legend">
-                <span className="available">Delivering</span>
-                <span className="unavailable">Currently unavailable</span>
-                <span className="outside-range">Outside delivery range</span>
-              </div>
-            )}
-            <p className="tiffin-map-note">
-              Kitchen markers show approximate neighbourhood locations.
-              Delivery eligibility is checked separately using each
-              provider&apos;s service area and radius.
-            </p>
-          </section>
         )}
 
         {compareError && (

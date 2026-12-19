@@ -3,6 +3,9 @@ import { MemoryRouter } from "react-router-dom";
 import Body from "../components/Body";
 import useRestaurantSearch from "../hooks/useRestaurantSearch";
 import useResMenu from "../hooks/useResMenu";
+import { getExactDishImage } from "../data/dishImageCatalog";
+import { inferTypicalInformation } from "../services/mealInformationService";
+import { findHomeTiffinMenuInformation } from "../data/homeTiffinMenuLookup";
 
 const originalFetch = global.fetch;
 const originalScrollIntoView = Element.prototype.scrollIntoView;
@@ -145,4 +148,40 @@ test("restaurant menus and cart-ready dishes are available locally", () => {
   expect(menu.categories[0].itemCards[0].card.info.imageId).toMatch(
     /^https:\/\/media-assets\.swiggy\.com\//,
   );
+});
+
+test("dish image catalog only maps exact known dish names", () => {
+  expect(getExactDishImage("Chicken pulao")).toContain("Chicken_Pulao");
+  expect(getExactDishImage("Egg curry with roti")).toContain("Egg_curry_with_roti_chawal");
+  expect(getExactDishImage("Kadhi chawal")).toBeNull();
+  expect(getExactDishImage("Dal makhani")).toBeNull();
+});
+
+test("typical meal information identifies standard Indian dishes", () => {
+  expect(inferTypicalInformation("Kanda poha with lemon").ingredients).toContain("Flattened rice (poha)");
+  expect(inferTypicalInformation("Rajma chawal").nutrition.calories).toBeGreaterThan(0);
+  expect(inferTypicalInformation("Chicken pulao").category).toBe("Non-vegetarian");
+  expect(inferTypicalInformation("Chole, rice and roti").names).toEqual(
+    expect.arrayContaining(["chole", "rice", "roti"]),
+  );
+  expect(inferTypicalInformation("Previously unseen regional dish").ingredients).toEqual([]);
+});
+
+test("imported Home Tiffin menu records resolve by cuisine, day and meal", () => {
+  const poha = findHomeTiffinMenuInformation(
+    "Maharashtrian Meals",
+    "Monday",
+    "Breakfast",
+    "Kanda poha with lemon",
+  );
+  expect(poha.dish).toBe("Kanda Poha with Lemon");
+  expect(poha.servingSize).toContain("220 g");
+
+  const northIndian = findHomeTiffinMenuInformation(
+    "North Indian Meals",
+    "Day 3",
+    "Breakfast",
+    "Besan Chilla with Chutney",
+  );
+  expect(northIndian).not.toBeNull();
 });

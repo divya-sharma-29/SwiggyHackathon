@@ -1,4 +1,4 @@
-import { Clock3, MapPin, Star } from "lucide-react";
+import { Clock3, MapPin, ShieldCheck, Star } from "lucide-react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import FoodImage from "../components/FoodImage";
 import PlanSelector from "../components/tiffin/PlanSelector";
@@ -8,12 +8,29 @@ import {
   getProviderLocationDetails,
   providerDeliveryStatusLabels,
 } from "../utils/homeTiffinLocation";
+import { homeTiffinLocations } from "../data/homeTiffinData";
 
 export default function HomeTiffinProvider() {
   const { providerId } = useParams();
   const routeLocation = useLocation();
   const provider = tiffinProviders.find(({ id }) => id === providerId);
-  const deliveryLocation = routeLocation.state?.deliveryLocation || null;
+  let savedLocation = null;
+  try {
+    savedLocation = JSON.parse(
+      window.sessionStorage.getItem("home-tiffin-location") || "null",
+    );
+  } catch {
+    savedLocation = null;
+  }
+  const providerArea = homeTiffinLocations.find(
+    ({ area }) => area === provider?.area,
+  );
+  const deliveryLocation =
+    routeLocation.state?.deliveryLocation ||
+    savedLocation ||
+    (providerArea
+      ? { ...providerArea, source: "default", label: `${providerArea.area}, Bengaluru` }
+      : null);
 
   if (!provider) {
     return (
@@ -85,9 +102,44 @@ export default function HomeTiffinProvider() {
             )}
           </div>
           <p className="tiffin-hygiene-note">{provider.hygieneInfo}</p>
-          <p className="tiffin-service-areas">
-            Delivery areas: {provider.serviceableAreas.join(", ")}
-          </p>
+          <section className="tiffin-provider-details" aria-label="Provider details">
+            <h2>About this kitchen</h2>
+            <dl>
+              <div>
+                <dt>Provider</dt>
+                <dd>{provider.name}</dd>
+              </div>
+              <div>
+                <dt>Location</dt>
+                <dd>{provider.area}, Bengaluru</dd>
+              </div>
+              <div>
+                <dt>Cuisine</dt>
+                <dd>{provider.cuisine}</dd>
+              </div>
+              <div>
+                <dt>Meals offered</dt>
+                <dd>{provider.mealsAvailable.join(", ")}</dd>
+              </div>
+              <div>
+                <dt>Delivery areas</dt>
+                <dd>{provider.serviceableAreas.join(", ")}</dd>
+              </div>
+              <div>
+                <dt>Delivery radius</dt>
+                <dd>{provider.deliveryRadiusKm} km</dd>
+              </div>
+              <div>
+                <dt>Estimated delivery</dt>
+                <dd>About {provider.estimatedDeliveryMinutes} minutes</dd>
+              </div>
+            </dl>
+            <p className="tiffin-provider-verification">
+              <ShieldCheck size={16} aria-hidden="true" />
+              Verification, contact and licensing details can be shown here when
+              provider accounts are connected.
+            </p>
+          </section>
         </div>
       </section>
 
@@ -102,6 +154,7 @@ export default function HomeTiffinProvider() {
       </section>
 
       <WeeklyMenu
+        provider={provider}
         weeklyMenu={provider.weeklyMenu}
         menuNotice={provider.menuNotice}
       />
@@ -110,6 +163,7 @@ export default function HomeTiffinProvider() {
         provider={provider}
         canOrder={canOrder}
         deliveryMessage={deliveryMessage}
+        deliveryLocation={deliveryLocation}
       />
 
       <section className="tiffin-reviews" aria-labelledby="tiffin-reviews-heading">

@@ -14,6 +14,7 @@ import {
   tiffinProviders,
 } from "../data/homeTiffinData";
 import cartReducer from "../store/cartSlice";
+import { getMenuMealPrice } from "../utils/homeTiffinPricing";
 
 jest.mock("../components/tiffin/ProviderMap", () => () => null);
 
@@ -121,6 +122,12 @@ test("daily Home Corner orders are added to the shared cart at the per-meal pric
   const provider = tiffinProviders[0];
   const store = renderPlanSelector(provider);
 
+  fireEvent.change(screen.getByLabelText("Delivery address"), {
+    target: { value: "12, MG Road, Bengaluru" },
+  });
+  fireEvent.change(screen.getByLabelText("10-digit mobile number"), {
+    target: { value: "9876543210" },
+  });
   fireEvent.click(screen.getByRole("button", { name: "Order now" }));
 
   const [item] = store.getState().cart.items;
@@ -128,7 +135,11 @@ test("daily Home Corner orders are added to the shared cart at the per-meal pric
   expect(item.card.info.planType).toBe("daily");
   expect(item.card.info.selectedDays).toEqual(["Monday"]);
   expect(item.card.info.selectedMeals).toEqual(["Lunch"]);
-  expect(item.card.info.price).toBe(provider.pricePerMeal * 100);
+  const mondayLunch =
+    provider.weeklyMenu.find(({ day }) => day === "Monday")?.meals.lunch?.dish;
+  expect(item.card.info.price).toBe(
+    getMenuMealPrice(provider, "Monday", "lunch", mondayLunch) * 100,
+  );
 });
 
 test("weekly tiffin plans allow custom days and calculate a proportional total", () => {
@@ -137,6 +148,12 @@ test("weekly tiffin plans allow custom days and calculate a proportional total",
 
   fireEvent.click(screen.getByRole("radio", { name: /Weekly plan/ }));
   fireEvent.click(screen.getByLabelText("Mon"));
+  fireEvent.change(screen.getByLabelText("Delivery address"), {
+    target: { value: "12, MG Road, Bengaluru" },
+  });
+  fireEvent.change(screen.getByLabelText("10-digit mobile number"), {
+    target: { value: "9876543210" },
+  });
   fireEvent.click(screen.getByRole("button", { name: "Subscribe now" }));
 
   const [item] = store.getState().cart.items;
