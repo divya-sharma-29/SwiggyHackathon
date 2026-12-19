@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { addItem } from "../../store/cartSlice";
 import { TIFFIN_MEALS } from "../../data/homeTiffinData";
+import { getMenuMealPrice } from "../../utils/homeTiffinPricing";
 
 const DAYS = [
   "Monday",
@@ -27,6 +28,7 @@ export default function PlanSelector({
   provider,
   canOrder = true,
   deliveryMessage,
+  deliveryLocation,
 }) {
   const dispatch = useDispatch();
   const [planType, setPlanType] = useState("daily");
@@ -34,13 +36,22 @@ export default function PlanSelector({
   const [selectedDays, setSelectedDays] = useState(DAYS);
   const [selectedMeals, setSelectedMeals] = useState(["lunch"]);
   const [addedToCart, setAddedToCart] = useState(false);
+  const [deliveryAddress, setDeliveryAddress] = useState(
+    deliveryLocation?.label || "",
+  );
+  const [contactPhone, setContactPhone] = useState("");
 
   const availableMealIds = provider.mealsAvailable.map((label) =>
     TIFFIN_MEALS.find((meal) => meal.label === label)?.id,
   );
   const activeDays = planType === "daily" ? [selectedDay] : selectedDays;
+  const menuFor = (day, mealId) =>
+    provider.weeklyMenu.find((item) => item.day === day)?.meals[mealId];
   const subtotal = useMemo(() => {
-    if (planType === "daily") return provider.pricePerMeal * 100;
+    if (planType === "daily") {
+      const dish = menuFor(selectedDay, selectedMeals[0])?.dish || "";
+      return getMenuMealPrice(provider, selectedDay, selectedMeals[0], dish) * 100;
+    }
     const subscriptionPrice =
       planType === "weekly"
         ? provider.weeklySubscriptionPrice
@@ -57,6 +68,8 @@ export default function PlanSelector({
     provider.monthlySubscriptionPrice,
     provider.pricePerMeal,
     provider.weeklySubscriptionPrice,
+    selectedDay,
+    selectedMeals,
     selectedMeals.length,
   ]);
   const hasSelection = activeDays.length > 0 && selectedMeals.length > 0;
@@ -87,11 +100,13 @@ export default function PlanSelector({
     setAddedToCart(false);
   };
 
-  const menuFor = (day, mealId) =>
-    provider.weeklyMenu.find((item) => item.day === day)?.meals[mealId];
-
   const handleAddToCart = () => {
-    if (!hasSelection || !canOrder) return;
+    if (
+      !hasSelection ||
+      !canOrder ||
+      deliveryAddress.trim().length < 5 ||
+      !/^\d{10}$/.test(contactPhone)
+    ) return;
 
     const mealLabels = selectedMeals
       .map((id) => TIFFIN_MEALS.find((meal) => meal.id === id)?.label)
@@ -128,6 +143,9 @@ export default function PlanSelector({
             selectedDays: activeDays,
             selectedMeals: mealLabels,
             providerId: provider.id,
+            deliveryAddress: deliveryAddress.trim(),
+            contactPhone,
+            deliveryLocation: deliveryLocation?.label || deliveryAddress.trim(),
           },
         },
       }),
@@ -241,10 +259,43 @@ export default function PlanSelector({
         </p>
       </div>
 
+      <div className="tiffin-checkout-details">
+        <h3>Delivery details</h3>
+        <label className="tiffin-form-field">
+          Delivery address
+          <input
+            type="text"
+            value={deliveryAddress}
+            onChange={(event) => setDeliveryAddress(event.target.value)}
+            placeholder="House/flat, street and locality"
+            minLength={5}
+            required
+          />
+        </label>
+        <label className="tiffin-form-field">
+          10-digit mobile number
+          <input
+            type="tel"
+            value={contactPhone}
+            onChange={(event) =>
+              setContactPhone(event.target.value.replace(/\D/g, "").slice(0, 10))
+            }
+            placeholder="Enter mobile number"
+            inputMode="numeric"
+            required
+          />
+        </label>
+      </div>
+
       <button
         className="primary-button"
         type="button"
-        disabled={!hasSelection || !canOrder}
+        disabled={
+          !hasSelection ||
+          !canOrder ||
+          deliveryAddress.trim().length < 5 ||
+          !/^\d{10}$/.test(contactPhone)
+        }
         onClick={handleAddToCart}
       >
         {planType === "daily" ? "Order now" : "Subscribe now"}

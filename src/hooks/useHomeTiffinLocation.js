@@ -25,7 +25,16 @@ const getLocationErrorMessage = (error) => {
 
 export default function useHomeTiffinLocation() {
   const [locationSearch, setLocationSearch] = useState("");
-  const [location, setLocation] = useState(null);
+  const [location, setLocation] = useState(() => {
+    if (typeof window === "undefined") return null;
+    try {
+      return JSON.parse(
+        window.sessionStorage.getItem("home-tiffin-location") || "null",
+      );
+    } catch {
+      return null;
+    }
+  });
   const [locationError, setLocationError] = useState("");
   const [isLocating, setIsLocating] = useState(false);
 
@@ -61,6 +70,14 @@ export default function useHomeTiffinLocation() {
       source: "manual",
       label: `${selectedArea.area}, ${selectedArea.city}`,
     });
+    window.sessionStorage.setItem(
+      "home-tiffin-location",
+      JSON.stringify({
+        ...selectedArea,
+        source: "manual",
+        label: `${selectedArea.area}, ${selectedArea.city}`,
+      }),
+    );
     setLocationSearch(selectedArea.area);
     setLocationError("");
   };
@@ -99,6 +116,18 @@ export default function useHomeTiffinLocation() {
               ? "GPS location, Bengaluru"
               : "Outside Bengaluru service area",
         });
+        if (isBengaluru && area) {
+          window.sessionStorage.setItem(
+              "home-tiffin-location",
+              JSON.stringify({
+                ...coordinate,
+                area,
+                city: "Bengaluru",
+                source: "gps",
+                label: `${area}, Bengaluru`,
+              }),
+          );
+        }
         setLocationSearch(area || "");
         setIsLocating(false);
 
