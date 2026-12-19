@@ -10,8 +10,9 @@ const Offers = lazy(() => import("./pages/Offers"));
 const SignIn = lazy(() => import("./pages/SignIn"));
 const HomeTiffin = lazy(() => import("./pages/HomeTiffin"));
 const HomeTiffinProvider = lazy(() => import("./pages/HomeTiffinProvider"));
+const Dineout = lazy(() => import("./pages/Dineout"));
 
-import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom";
+import { createBrowserRouter, Outlet, RouterProvider, useLocation } from "react-router-dom";
 import { Error } from "./pages/Error";
 import ResMenu from "./pages/ResMenu";
 import Help from "./pages/Help";
@@ -23,6 +24,8 @@ import CartPage from "./pages/CartPage";
 import ThankYou from "./pages/ThankYou";
 
 const AppLayout = () => {
+  const { pathname } = useLocation();
+  const isDineout = pathname.endsWith("/dineout");
   const [userName, setUserNameState] = useState(
     () =>
       window.localStorage.getItem("swiggy:user") ||
@@ -44,9 +47,9 @@ const AppLayout = () => {
     <Provider store={store}>
       <UserContext.Provider value={{ loggedInUser: userName, setUserName }}>
         <div className="app-shell">
-          <Header />
+          {!isDineout && <Header />}
           <Outlet />
-          <Footer />
+          {!isDineout && <Footer />}
         </div>
       </UserContext.Provider>
     </Provider>
@@ -90,6 +93,14 @@ const appRouter = createBrowserRouter([
         element: (
           <Suspense fallback={<Loader />}>
             <Offers />
+          </Suspense>
+        ),
+      },
+      {
+        path: "/dineout",
+        element: (
+          <Suspense fallback={<Loader />}>
+            <Dineout />
           </Suspense>
         ),
       },
