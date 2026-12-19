@@ -1,5 +1,5 @@
 import { useContext, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import {
   BadgePercent,
   LifeBuoy,
@@ -27,6 +27,8 @@ const navigation = [
 function Header() {
   const { loggedInUser } = useContext(UserContext);
   const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+  const isHome = pathname === "/";
   const cartCount = useSelector((store) =>
     store.cart.items.reduce((count, item) => count + item.quantity, 0),
   );
@@ -48,6 +50,64 @@ function Header() {
         )}
       </NavLink>
     ));
+
+  if (isHome) {
+    return (
+      <header className="site-header official-header">
+        <div className="header-inner official-header-inner">
+          <Link className="brand-link" to="/" aria-label="Swiggy home">
+            <span className="brand-mark">
+              <img className="brand-logo" src={swiggyLogo} alt="" />
+            </span>
+            <span>Swiggy</span>
+          </Link>
+          <nav className="official-nav" aria-label="Main navigation">
+            <a href="#corporate">Swiggy Corporate</a>
+            <a href="#partner">Partner with us</a>
+            <a className="get-app-link" href="#get-app">Get the App <span aria-hidden="true">↗</span></a>
+            <Link className="sign-in-link" to="/sign-in">
+              {loggedInUser ? "Account" : "Sign in"}
+            </Link>
+          </nav>
+          <button
+            className="menu-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(true)}
+          >
+            <Menu size={21} />
+          </button>
+        </div>
+        {menuOpen && (
+          <div
+            className="drawer-backdrop"
+            onClick={(event) => {
+              if (event.target === event.currentTarget) setMenuOpen(false);
+            }}
+          >
+            <aside className="mobile-drawer" aria-label="Mobile navigation">
+              <div className="drawer-heading">
+                <Link className="brand-link" to="/" onClick={() => setMenuOpen(false)}>
+                  <span className="brand-mark"><img className="brand-logo" src={swiggyLogo} alt="" /></span>
+                  <span>Swiggy</span>
+                </Link>
+                <button className="drawer-close" type="button" aria-label="Close navigation menu" onClick={() => setMenuOpen(false)}>
+                  <X size={20} />
+                </button>
+              </div>
+              <nav className="drawer-nav" aria-label="Mobile navigation links">
+                <a href="#corporate" onClick={() => setMenuOpen(false)}>Swiggy Corporate</a>
+                <a href="#partner" onClick={() => setMenuOpen(false)}>Partner with us</a>
+                <a href="#get-app" onClick={() => setMenuOpen(false)}>Get the App</a>
+                <Link to="/sign-in" onClick={() => setMenuOpen(false)}>Sign in</Link>
+              </nav>
+            </aside>
+          </div>
+        )}
+      </header>
+    );
+  }
 
   return (
     <header className="site-header">

@@ -119,32 +119,22 @@ const Body = () => {
   return (
     <main className="home-page">
       <section className="swiggy-hero">
+        <div className="hero-side-art hero-side-left" aria-hidden="true" />
+        <div className="hero-side-art hero-side-right" aria-hidden="true" />
         <div className="hero-inner">
-          <div className="hero-art" aria-hidden="true">
-            <div className="hero-art-orbit" />
-            <FoodImage
-              className="hero-food-image"
-              src={restaurants[0].image}
-              alt=""
-            />
-            <span className="hero-art-badge">
-              <Utensils size={18} />
-            </span>
-          </div>
           <div className="hero-content">
-            <p className="hero-kicker">Explore neighbourhood favourites</p>
             <h1>
-              Find your next great meal
+              Order food &amp; groceries. Discover
               <br />
-              from restaurants around you.
+              best restaurants. Swiggy it!
             </h1>
             <div className="hero-search-row">
-              <div className="hero-location" aria-label="Delivery location: Bengaluru">
+              <div className="hero-location" aria-label="Delivery location: Enter your delivery location">
                 <MapPin size={22} aria-hidden="true" />
                 <span>
-                  <small>Delivering to</small>
-                  <strong>Bengaluru</strong>
+                  <strong>Enter your delivery location</strong>
                 </span>
+                <span className="location-chevron" aria-hidden="true">⌄</span>
               </div>
               <form className="hero-search-form" onSubmit={handleSearch}>
                 <input
@@ -159,20 +149,35 @@ const Body = () => {
                 </button>
               </form>
             </div>
-            <div className="hero-shortcuts">
-              <Link to="/offers">
-                <span>Offers near you</span>
-                <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-              <Link to="/search">
-                <span>Explore restaurants</span>
-                <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-              <Link to="/cart">
-                <ShoppingBag size={16} aria-hidden="true" />
-                <span>Your cart</span>
-              </Link>
-            </div>
+          </div>
+          <div className="official-service-cards">
+            <Link className="official-service-card" to="/search">
+              <span className="service-copy">
+                <strong>FOOD DELIVERY</strong>
+                <small>FROM RESTAURANTS</small>
+                <b>UPTO 60% OFF</b>
+              </span>
+              <span className="service-image service-image-food" aria-hidden="true" />
+              <span className="service-arrow" aria-hidden="true">→</span>
+            </Link>
+            <Link className="official-service-card" to="/home-tiffin">
+              <span className="service-copy">
+                <strong>HOME CORNER</strong>
+                <small>FRESH HOME FOOD</small>
+                <b>EXPLORE MEALS</b>
+              </span>
+              <span className="service-image service-image-home" aria-hidden="true" />
+              <span className="service-arrow" aria-hidden="true">→</span>
+            </Link>
+            <Link className="official-service-card" to="/dineout">
+              <span className="service-copy">
+                <strong>DINEOUT</strong>
+                <small>EAT OUT &amp; SAVE MORE</small>
+                <b>UPTO 50% OFF</b>
+              </span>
+              <span className="service-image service-image-dine" aria-hidden="true" />
+              <span className="service-arrow" aria-hidden="true">→</span>
+            </Link>
           </div>
         </div>
       </section>
