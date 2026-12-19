@@ -1,3 +1,5 @@
+import { getAffordableProviderPrices } from "../utils/homeTiffinPricing";
+
 const DAYS = [
   "Monday",
   "Tuesday",
@@ -698,6 +700,28 @@ const providerSeeds = [
     ],
     menuOffset: 2,
     image: "photo-1603894584373-5ac82b2ae398",
+    mealDetails: {
+      "Chicken pulao": {
+        image: "https://upload.wikimedia.org/wikipedia/commons/f/fe/Chicken_Pulao.jpg",
+        imageSource: "representative",
+        servingSize: null,
+        nutrition: {},
+        nutritionStatus: "unavailable",
+        ingredients: [],
+        dietaryLabels: ["Non-vegetarian"],
+        allergens: [],
+        allergenStatus: "unavailable",
+      },
+      "Egg curry with roti": {
+        image:
+          "https://upload.wikimedia.org/wikipedia/commons/f/f0/Egg_curry_with_roti_chawal.jpg",
+        imageSource: "representative",
+        ingredients: [],
+        dietaryLabels: ["Non-vegetarian"],
+        allergens: [],
+        allergenStatus: "unavailable",
+      },
+    },
     introduction:
       "A neighbourhood kitchen serving homestyle curries, fresh rotis and Jain-friendly meals.",
     review: "Consistent flavours and easy weekly delivery scheduling.",
@@ -1581,13 +1605,68 @@ export const tiffinProviders = providerSeeds.map((provider, providerIndex) => {
       }),
     ),
   }));
+  const mealDetailsBySchedule = Object.fromEntries(
+    Object.entries(provider.mealDetails || {}).flatMap(([dishName, details]) =>
+      weeklyMenu.flatMap(({ day, meals }) =>
+        TIFFIN_MEALS.filter(({ id }) => meals[id]?.available)
+          .filter(({ id }) =>
+            meals[id].dish
+              .split(/\s+or\s+/i)
+              .some(
+                (menuDish) =>
+                  menuDish.trim().toLowerCase() === dishName.toLowerCase(),
+              ),
+          )
+          .map(({ label }) => [
+            [
+              provider.id,
+              day,
+              label,
+              dishName,
+            ]
+              .join(":")
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, "-")
+              .replace(/^-|-$/g, ""),
+            details,
+          ]),
+      ),
+    ),
+  );
   const serviceableAreas = [
     provider.area,
     ...(areaNeighbors[provider.area] || []),
   ];
+  const categoryPhotoId =
+    category.image.match(/(photo-[^?]+)/)?.[1] || category.image;
+  const galleryPhotoIds = [];
+  const usedGalleryPhotoIds = new Set([provider.image]);
+  const affordablePrices = getAffordableProviderPrices(provider);
+
+  if (
+    categoryPhotoId !== provider.image &&
+    !usedGalleryPhotoIds.has(categoryPhotoId)
+  ) {
+    galleryPhotoIds.push(categoryPhotoId);
+    usedGalleryPhotoIds.add(categoryPhotoId);
+  }
+
+  for (
+    let offset = 1;
+    galleryPhotoIds.length < 3 && offset <= providerSeeds.length;
+    offset += 1
+  ) {
+    const photoId =
+      providerSeeds[(providerIndex + offset) % providerSeeds.length].image;
+    if (!usedGalleryPhotoIds.has(photoId)) {
+      galleryPhotoIds.push(photoId);
+      usedGalleryPhotoIds.add(photoId);
+    }
+  }
 
   return {
     ...provider,
+    ...affordablePrices,
     ...coordinates,
     ...logistics,
     latitude,
@@ -1595,14 +1674,11 @@ export const tiffinProviders = providerSeeds.map((provider, providerIndex) => {
     city: "Bengaluru",
     cuisine: category.name,
     image: foodPhoto(provider.image),
-    gallery: [
-      category.image,
-      foodPhoto(provider.image, 480),
-      foodPhoto(
-        providerSeeds[(providerIndex + 1) % providerSeeds.length].image,
-        480,
-      ),
-    ],
+    mealDetails: {
+      ...(provider.mealDetails || {}),
+      ...mealDetailsBySchedule,
+    },
+    gallery: galleryPhotoIds.map((photoId) => foodPhoto(photoId, 480)),
     serviceableAreas,
     deliveryAvailability: "Daily, 7:00 AM-10:00 PM",
     hygieneInfo:
