@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import FoodImage from "../components/FoodImage";
 import LocationPicker from "../components/tiffin/LocationPicker";
 import ProviderCard from "../components/tiffin/ProviderCard";
+import SmartRecommendations from "../components/tiffin/SmartRecommendations";
 import {
   homeTiffinCategories,
   tiffinAreas,
@@ -205,6 +206,10 @@ export default function HomeTiffin() {
             {activeCategory?.name || "this cuisine"}
           </span>
         </div>
+      )}
+
+      {!routeCategoryId && (
+        <SmartRecommendations providers={tiffinProviders} location={location} />
       )}
 
       {!routeCategoryId && (
