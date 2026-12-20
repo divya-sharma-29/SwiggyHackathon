@@ -8,6 +8,21 @@ The Veg Manchurian menu photo is by Fatimahope via [Wikimedia Commons](https://c
 
 Restaurant and food photos load from Swiggy and Unsplash image CDNs; the app does not call live restaurant APIs. Photos need an internet connection, and local illustrations appear if an image cannot load. Orders are for demonstration only; no payment or delivery request is sent.
 
+## Optional Swiggy MCP integration
+
+The Home Tiffin page keeps local home kitchens separate from restaurant alternatives. Restaurant alternatives use the official Swiggy Food MCP only when a current OAuth access token is supplied to the backend.
+
+Complete Swiggy's OAuth 2.1 + PKCE developer flow (or your MCP framework's OAuth flow), then provide the resulting access token to the backend process:
+
+```powershell
+$env:SWIGGY_MCP_ACCESS_TOKEN="<your-current-access-token>"
+python -m uvicorn backend.app:app --reload --port 8000
+```
+
+Do not put the token in `src`, browser storage, or a committed `.env` file. The repository does not hardcode simulated restaurant results as live MCP data; if the token is absent or the MCP call fails, the UI explicitly remains in demo/unavailable mode.
+
+Official MCP setup and tool schemas: <https://mcp.swiggy.com/builders/docs/start/developer/>
+
 ## Requirements
 
 - Node.js and npm
