@@ -2899,6 +2899,130 @@ img {
   margin-bottom: 42px;
 }
 
+.smart-recommendations {
+  margin: 28px 0 42px;
+  padding: 22px;
+  border: 1px solid #ececef;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.smart-budget {
+  display: grid;
+  gap: 5px;
+  color: #777983;
+  font-size: 12px;
+}
+
+.smart-budget select {
+  padding: 7px 9px;
+  border: 1px solid #d8d8dc;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.smart-recommendation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.smart-recommendation-card {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid #ececef;
+  border-radius: 12px;
+}
+
+.smart-recommendation-card h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.swiggy-alternatives {
+  margin: 28px 0 42px;
+  padding: 22px;
+  border: 1px solid #ececef;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.swiggy-source-badge {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #f1f1f3;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.swiggy-source-badge.live {
+  background: #e7f7ed;
+  color: #19703a;
+}
+
+.swiggy-integration-message {
+  margin-top: 12px;
+  color: #777983;
+}
+
+.swiggy-alternative-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.swiggy-alternative-card {
+  padding: 14px;
+  border: 1px solid #ececef;
+  border-radius: 12px;
+}
+
+.swiggy-alternative-card h3 {
+  margin: 0 0 6px;
+}
+
+.swiggy-alternative-card p {
+  margin: 4px 0;
+}
+
+.smart-recommendation-card p,
+.smart-recommendation-card small {
+  margin: 0;
+  color: #777983;
+}
+
+.smart-recommendation-cuisine {
+  color: var(--orange-dark) !important;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.smart-recommendation-error {
+  color: #777983;
+  font-size: 12px;
+}
+
+.smart-recommendations-more {
+  display: block;
+  margin: 14px auto 0;
+  padding: 8px 14px;
+  border: 1px solid #d8d8dc;
+  border-radius: 999px;
+  background: #fff;
+  color: #282c3f;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .smart-recommendation-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .tiffin-category-return {
   display: flex;
   align-items: center;
